@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
       e.preventDefault();
       const email = form.querySelector("input[type=email]").value.trim();
       if(!email) return;
-      window.location.href = `mailto:contact@maisondz.net?subject=${encodeURIComponent("Inscription newsletter")}&body=${encodeURIComponent(email)}`;
+      window.location.href = `mailto:maisondz.alger@gmail.com?subject=${encodeURIComponent("Inscription newsletter")}&body=${encodeURIComponent(email)}`;
     });
   });
 });
@@ -42,6 +42,10 @@ document.addEventListener("DOMContentLoaded", () => {
 function renderProductGrid(containerId, productList){
   const el = document.getElementById(containerId);
   if(!el) return;
+  if(!productList || productList.length === 0){
+    el.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--pierre);padding:48px 16px;">Aucun article disponible dans cette catégorie pour le moment.</p>';
+    return;
+  }
   el.innerHTML = productList.map(p => `
     <article class="product-card">
       <a href="produit.html?id=${p.id}" class="product-card__media">

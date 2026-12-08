@@ -10,7 +10,7 @@
 </head>
 <body>
 
-<div class="promo-bar">Tous nos articles à <s>4200 DA</s> passent à <strong>2900 DA</strong> — profitez-en !</div>
+<div class="promo-bar">Livraison dans les <strong>58 wilayas</strong> — Paiement à la livraison</div>
 
 <header class="site-header">
   <div class="container">
@@ -39,7 +39,6 @@
   <div class="container">
     <span class="eyebrow" style="color:var(--or)">Le catalogue</span>
     <h1>Tous les modèles</h1>
-    <p>5 designs. Une seule pièce à la fois — production en quantités limitées.</p>
   </div>
 </section>
 
@@ -47,6 +46,11 @@
 
 <section class="section">
   <div class="container">
+    <div class="cat-filters" id="catalogueFilters" role="tablist" aria-label="Filtrer par catégorie">
+      <button type="button" class="cat-filter active" data-category="all">Tout</button>
+      <button type="button" class="cat-filter" data-category="tshirts">T-shirts</button>
+      <button type="button" class="cat-filter" data-category="pulls">Pulls &amp; Sweatshirts</button>
+    </div>
     <div class="product-grid" id="catalogueGrid"></div>
   </div>
 </section>
@@ -91,7 +95,8 @@
       </div>
       <div>
         <h5>Nous écrire</h5>
-        <p>contact@maisondz.net</p>
+        <p><a href="mailto:maisondz.alger@gmail.com">maisondz.alger@gmail.com</a></p>
+        <p><a href="https://wa.me/213799382334" target="_blank" rel="noopener">WhatsApp : +213 7 99 38 23 34</a></p>
         <p>Livraison dans les 58 wilayas</p>
         <p>Paiement à la livraison</p>
       </div>
@@ -121,6 +126,15 @@
 <script src="js/main.js"></script>
 <script>
   renderProductGrid("catalogueGrid", PRODUCTS);
+  document.querySelectorAll("#catalogueFilters .cat-filter").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#catalogueFilters .cat-filter").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const cat = btn.dataset.category;
+      const filtered = cat === "all" ? PRODUCTS : PRODUCTS.filter(p => p.category === cat);
+      renderProductGrid("catalogueGrid", filtered);
+    });
+  });
 </script>
 </body>
 </html>

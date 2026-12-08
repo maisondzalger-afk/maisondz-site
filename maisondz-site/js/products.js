@@ -1,16 +1,14 @@
 /* ==========================================================================
    Catalogue produits — MAISON DZ
-   Pour ajouter un produit : copie un bloc, change le "id" (unique, sans espace)
-   et les infos. "cdn" images conservées depuis l'ancienne boutique le temps
-   que tu remplaces par tes propres photos (voir README.md).
+   Pour ajouter un produit : copie un bloc, change le "id" (unique, sans espace),
+   la "category" ("tshirts" ou "pulls") et les infos.
    ========================================================================== */
-
-const CDN = "https://maisondz.net/cdn/shop/files/";
 
 const PRODUCTS = [
   {
     id: "no-risk-no-risq",
     name: "Tee-shirt No Risk No Risq",
+    category: "tshirts",
     price: 2900,
     oldPrice: 4200,
     colors: ["Blanc", "Noir"],
@@ -29,6 +27,7 @@ const PRODUCTS = [
   {
     id: "mektoub",
     name: "Tee-shirt Mektoub",
+    category: "tshirts",
     price: 2900,
     oldPrice: 4200,
     colors: ["Noir", "Blanc"],
@@ -47,6 +46,7 @@ const PRODUCTS = [
   {
     id: "algerie-pays-du-soleil",
     name: "Tee-shirt Algérie Pays du Soleil",
+    category: "tshirts",
     price: 2900,
     oldPrice: 4200,
     colors: ["Noir", "Blanc"],
@@ -65,6 +65,7 @@ const PRODUCTS = [
   {
     id: "hayk",
     name: "Tee-shirt Hayk",
+    category: "tshirts",
     price: 2900,
     oldPrice: 4200,
     colors: ["Blanc", "Noir"],
@@ -83,6 +84,7 @@ const PRODUCTS = [
   {
     id: "fiha-kheir",
     name: "Tee-shirt Fiha Kheir",
+    category: "tshirts",
     price: 2900,
     oldPrice: 4200,
     colors: ["Blanc", "Noir"],
@@ -101,6 +103,7 @@ const PRODUCTS = [
   {
     id: "nomade",
     name: "Tee-shirt Nomade",
+    category: "tshirts",
     price: 2900,
     oldPrice: 4200,
     colors: ["Blanc", "Noir"],
@@ -119,6 +122,7 @@ const PRODUCTS = [
   {
     id: "tapestry",
     name: "Tee-shirt Tapestry",
+    category: "tshirts",
     price: 2900,
     oldPrice: 4200,
     colors: ["Blanc", "Noir"],
@@ -137,6 +141,7 @@ const PRODUCTS = [
   {
     id: "zellige",
     name: "Tee-shirt Zellige",
+    category: "tshirts",
     price: 2900,
     oldPrice: 4200,
     colors: ["Blanc", "Noir"],
@@ -155,6 +160,7 @@ const PRODUCTS = [
   {
     id: "trust-god",
     name: "Tee-shirt Trust God",
+    category: "tshirts",
     price: 2900,
     oldPrice: 4200,
     colors: ["Blanc", "Noir"],
@@ -173,6 +179,7 @@ const PRODUCTS = [
   {
     id: "sabr",
     name: "Tee-shirt Patience Brings Power Sabr",
+    category: "tshirts",
     price: 2900,
     oldPrice: 4200,
     colors: ["Blanc", "Noir"],
@@ -191,6 +198,7 @@ const PRODUCTS = [
   {
     id: "tawakul",
     name: "Tee-shirt Trust The Process Tawakul",
+    category: "tshirts",
     price: 2900,
     oldPrice: 4200,
     colors: ["Blanc", "Noir"],

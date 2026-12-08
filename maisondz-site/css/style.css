@@ -400,6 +400,27 @@ h1,h2,h3,h4{
 .cat-hero{ background:var(--noir); color:var(--creme); padding:70px 0 46px; text-align:center; }
 .cat-hero h1{ font-size:clamp(2.6rem,6vw,4rem); }
 .cat-hero p{ color:var(--pierre-clair); margin-top:12px; }
+.cat-filters{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:36px;
+}
+.cat-filter{
+  border:1px solid var(--ligne);
+  background:var(--creme-2);
+  color:var(--noir);
+  padding:10px 22px;
+  border-radius:999px;
+  font-size:0.82rem;
+  font-weight:700;
+  letter-spacing:0.05em;
+  text-transform:uppercase;
+  transition:background .18s ease, color .18s ease, border-color .18s ease;
+}
+.cat-filter:hover{ border-color:var(--noir); }
+.cat-filter.active{ background:var(--noir); color:var(--creme); border-color:var(--noir); }
 
 /* ---------- Product detail ---------- */
 .pdp{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:64px; padding:56px 0 20px; }

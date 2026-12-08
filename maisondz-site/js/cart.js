@@ -1,14 +1,10 @@
 /* ==========================================================================
-   Panier — stocké dans le navigateur du client (localStorage), pas de serveur.
-   La commande est finalisée par un message WhatsApp pré-rempli envoyé à la
-   boutique (paiement à la livraison), comme demandé pour rester 100% autonome
-   de Shopify sans avoir à héberger de backend.
-
-   ⚠️ IMPORTANT : remplace WHATSAPP_NUMBER ci-dessous par ton numéro pro,
-   au format international SANS le "+" (ex: 213555123456).
+   Panier — stocké dans le navigateur du client (localStorage).
+   La commande est envoyée directement par e-mail via /api/send-order (Resend)
+   avec paiement à la livraison.
    ========================================================================== */
 
-const WHATSAPP_NUMBER = "213000000000"; // TODO: remplace par ton numéro WhatsApp
+const WHATSAPP_NUMBER = "213799382334";
 
 const CART_KEY = "maisondz_cart";
 
