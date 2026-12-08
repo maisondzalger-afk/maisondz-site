@@ -328,6 +328,33 @@ h1,h2,h3,h4{
   font-weight:400;
 }
 
+.home-subhead{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding-bottom:12px;
+  margin-bottom:22px;
+  border-bottom:1px solid var(--ligne);
+}
+.home-subhead h3{
+  font-family:var(--font-body);
+  font-size:0.78rem;
+  font-weight:800;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  color:var(--noir);
+}
+.home-subhead span{
+  font-size:0.75rem;
+  font-weight:600;
+  color:var(--pierre);
+}
+.home-cta{
+  margin-top:48px;
+  text-align:center;
+}
+
 /* ---------- Boutique / editorial rows ---------- */
 .editorial-row{
   display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;
@@ -617,11 +644,27 @@ h1,h2,h3,h4{
   <div class="container">
     <div class="section-head">
       <div>
-        <span class="eyebrow">La sélection</span>
-        <h2>Achetez maintenant</h2>
+        <span class="eyebrow">Nouvelle collection hivernale</span>
+        <h2>Dernières sorties</h2>
       </div>
+      <p>Découvrez notre nouvelle collection hivernale et les dernières sorties de Maison DZ.</p>
     </div>
-    <div class="product-grid" id="homeGrid"></div>
+
+    <div class="home-subhead">
+      <h3>Pulls &amp; Sweatshirts</h3>
+      <span>Collection Hiver</span>
+    </div>
+    <div class="product-grid" id="homePullsGrid"></div>
+
+    <div class="home-subhead" style="margin-top:52px;">
+      <h3>T-shirts</h3>
+      <span>Les incontournables</span>
+    </div>
+    <div class="product-grid" id="homeTshirtsGrid"></div>
+
+    <div class="home-cta">
+      <a href="catalogue.html" class="btn btn--carmin">Découvrir toute la collection →</a>
+    </div>
   </div>
 </section>
 
@@ -1720,7 +1763,20 @@ function renderProductGrid(containerId, productList){
 
 </script>
 <script>
-  renderProductGrid("homeGrid", PRODUCTS);
+  const featuredPullIds = [
+    "pull-no-risk-no-risq",
+    "pull-hayk",
+    "pull-mektoub",
+    "pull-fiha-kheir"
+  ];
+  const featuredTshirtIds = [
+    "nomade",
+    "zellige",
+    "fiha-kheir",
+    "no-risk-no-risq"
+  ];
+  renderProductGrid("homePullsGrid", featuredPullIds.map(getProduct).filter(Boolean));
+  renderProductGrid("homeTshirtsGrid", featuredTshirtIds.map(getProduct).filter(Boolean));
 </script>
 </body>
 </html>
