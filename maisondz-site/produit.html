@@ -142,7 +142,7 @@
         <h1>${product.name}</h1>
         <div class="pdp-price">
           <span>${formatDA(product.price)}</span>
-          <span class="price--old">${formatDA(product.oldPrice)}</span>
+          ${product.oldPrice ? `<span class="price--old">${formatDA(product.oldPrice)}</span>` : ""}
         </div>
         <div class="pdp-desc">${product.description}</div>
 

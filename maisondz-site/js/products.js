@@ -213,6 +213,42 @@ const PRODUCTS = [
       "images/tawakul-front-noir.png",
       "images/tawakul-back-noir.png"
     ]
+  },
+  {
+    id: "pull-fiha-kheir",
+    name: "Pull Fiha Kheir",
+    category: "pulls",
+    price: 3900,
+    colors: ["Noir", "Blanc"],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    tagline: "Patience & espoir",
+    description: "Une phrase qu'on dit souvent, parfois avec conviction, parfois juste pour avancer.\n\n« Fiha kheir », c'est accepter sans tout comprendre.\n\nUn mélange de patience, de recul, et d'espoir, même discret.",
+    image: "images/pull-fiha-front-noir.png",
+    hoverImage: "images/pull-fiha-back-noir.png",
+    gallery: [
+      "images/pull-fiha-front-noir.png",
+      "images/pull-fiha-back-noir.png",
+      "images/pull-fiha-front-blanc.png",
+      "images/pull-fiha-back-blanc.png"
+    ]
+  },
+  {
+    id: "pull-mektoub",
+    name: "Pull Mektoub",
+    category: "pulls",
+    price: 3900,
+    colors: ["Noir", "Blanc"],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    tagline: "Ce qui est écrit",
+    description: "Un mot, une idée. « Mektoub », ce qui est écrit, ce qui arrive, ce qui devait être.\n\nEntre acceptation et confiance, un rappel discret que tout a son sens, même quand on ne le voit pas encore.",
+    image: "images/pull-mektoub-front-noir.png",
+    hoverImage: "images/pull-mektoub-back-noir.png",
+    gallery: [
+      "images/pull-mektoub-front-noir.png",
+      "images/pull-mektoub-back-noir.png",
+      "images/pull-mektoub-front-blanc.png",
+      "images/pull-mektoub-back-blanc.png"
+    ]
   }
 ];
 
@@ -221,5 +257,6 @@ function getProduct(id){
 }
 
 function formatDA(n){
+  if (n == null) return "";
   return "DA " + n.toLocaleString("fr-FR") + ".00";
 }

@@ -49,7 +49,7 @@ function renderProductGrid(containerId, productList){
   el.innerHTML = productList.map(p => `
     <article class="product-card">
       <a href="produit.html?id=${p.id}" class="product-card__media">
-        <span class="product-card__tag">Promo</span>
+        ${p.oldPrice ? '<span class="product-card__tag">Promo</span>' : ''}
         <img src="${p.image}" alt="${p.name}">
         <img src="${p.hoverImage}" alt="" class="hover-img">
       </a>
@@ -57,7 +57,7 @@ function renderProductGrid(containerId, productList){
         <h3><a href="produit.html?id=${p.id}">${p.name}</a></h3>
         <div class="price-row">
           <span class="price">${formatDA(p.price)}</span>
-          <span class="price--old">${formatDA(p.oldPrice)}</span>
+          ${p.oldPrice ? `<span class="price--old">${formatDA(p.oldPrice)}</span>` : ''}
         </div>
         <a class="btn btn--ghost btn--block" href="produit.html?id=${p.id}">Choisir</a>
       </div>
