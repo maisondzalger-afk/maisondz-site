@@ -355,6 +355,191 @@ h1,h2,h3,h4{
   text-align:center;
 }
 
+.card-swatches{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  margin-top:4px;
+}
+.card-swatch{
+  width:13px;
+  height:13px;
+  padding:0;
+  border-radius:50%;
+  border:1px solid rgba(20,19,17,0.35);
+  background:#fff;
+  cursor:pointer;
+  position:relative;
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.card-swatch--noir{
+  background:#141311;
+  border-color:#141311;
+}
+.card-swatch--blanc{
+  background:#FFFFFF;
+  border-color:rgba(20,19,17,0.4);
+}
+.card-swatch:hover{
+  transform:scale(1.15);
+}
+.card-swatch.active{
+  box-shadow:0 0 0 2px var(--creme), 0 0 0 3.2px var(--noir);
+}
+.option-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:10px;
+}
+.option-head h4{
+  margin-bottom:0;
+}
+.size-guide-btn{
+  background:none;
+  border:none;
+  padding:2px 0;
+  font-family:var(--font-body);
+  font-size:0.78rem;
+  font-weight:700;
+  color:var(--noir);
+  text-decoration:underline;
+  text-underline-offset:3px;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  transition:color .18s ease;
+}
+.size-guide-btn:hover{
+  color:var(--carmin);
+}
+.sg-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(20,19,17,0.6);
+  z-index:80;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+.sg-overlay.open{
+  display:flex;
+}
+.sg-modal{
+  background:var(--creme);
+  color:var(--noir);
+  width:min(760px, 100%);
+  max-height:90vh;
+  overflow-y:auto;
+  border-radius:4px;
+  padding:28px 26px 26px;
+  position:relative;
+  box-shadow:0 24px 50px rgba(0,0,0,0.28);
+}
+.sg-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--ligne);
+  margin-bottom:18px;
+}
+.sg-head h3{
+  font-size:1.35rem;
+}
+.sg-close{
+  background:none;
+  border:none;
+  font-size:1.6rem;
+  line-height:1;
+  color:var(--noir);
+  padding:2px 6px;
+}
+.sg-tabs{
+  display:flex;
+  gap:8px;
+  margin-bottom:18px;
+}
+.sg-tab{
+  border:1px solid var(--ligne);
+  background:var(--creme-2);
+  color:var(--noir);
+  padding:7px 16px;
+  border-radius:999px;
+  font-size:0.76rem;
+  font-weight:700;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+}
+.sg-tab.active{
+  background:var(--noir);
+  color:var(--creme);
+  border-color:var(--noir);
+}
+.sg-body{
+  display:grid;
+  grid-template-columns:160px 1fr;
+  gap:22px;
+  align-items:center;
+}
+.sg-diagram{
+  background:#fff;
+  border:1px solid var(--ligne);
+  border-radius:4px;
+  padding:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.sg-table-wrap{
+  overflow-x:auto;
+}
+.sg-table{
+  width:100%;
+  border-collapse:collapse;
+  background:#fff;
+  font-size:0.86rem;
+}
+.sg-table th{
+  background:#4A4A4A;
+  color:#fff;
+  font-weight:700;
+  text-align:center;
+  padding:11px 10px;
+  border:1px solid #3c3c3c;
+}
+.sg-table th:first-child{
+  text-align:left;
+  padding-left:14px;
+}
+.sg-table td{
+  padding:11px 10px;
+  text-align:center;
+  border:1px solid var(--ligne);
+  color:#444;
+  font-weight:500;
+}
+.sg-table td:first-child{
+  text-align:left;
+  padding-left:14px;
+  font-weight:700;
+  color:var(--noir);
+  white-space:nowrap;
+}
+.sg-note{
+  margin-top:14px;
+  font-size:0.78rem;
+  color:var(--pierre);
+}
+@media (max-width: 640px){
+  .sg-modal{ padding:20px 16px; }
+  .sg-body{ grid-template-columns:1fr; }
+  .sg-diagram{ max-width:170px; margin:0 auto; }
+}
+
 /* ---------- Boutique / editorial rows ---------- */
 .editorial-row{
   display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;
@@ -1401,9 +1586,11 @@ function renderCartDrawer(){
   wrap.innerHTML = items.map(i => {
     const p = getProduct(i.productId);
     if(!p) return "";
+    const slug = (i.color || "").toLowerCase();
+    const itemImg = (p.gallery || []).find(g => g.includes("-back-" + slug + ".")) || (p.gallery || []).find(g => g.includes("-" + slug + ".")) || p.image;
     return `
       <div class="cart-line">
-        <img src="${p.image}" alt="${p.name}">
+        <img src="${itemImg}" alt="${p.name}">
         <div class="cart-line__info">
           <h4>${p.name}</h4>
           <div class="cart-line__meta">${i.color} · ${i.size}</div>
@@ -1438,9 +1625,11 @@ function renderCartPage(){
   wrap.innerHTML = items.map(i => {
     const p = getProduct(i.productId);
     if(!p) return "";
+    const slug = (i.color || "").toLowerCase();
+    const itemImg = (p.gallery || []).find(g => g.includes("-back-" + slug + ".")) || (p.gallery || []).find(g => g.includes("-" + slug + ".")) || p.image;
     return `
       <div class="cart-line">
-        <img src="${p.image}" alt="${p.name}">
+        <img src="${itemImg}" alt="${p.name}">
         <div class="cart-line__info">
           <h4>${p.name}</h4>
           <div class="cart-line__meta">${i.color} · Taille ${i.size}</div>
@@ -1732,6 +1921,25 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
+/* ---------- Changement couleur depuis la grille ---------- */
+function switchCardColor(e, btn, backSrc, frontSrc, colorName){
+  e.preventDefault();
+  e.stopPropagation();
+  const card = btn.closest(".product-card");
+  if(!card) return;
+  const mainImg = card.querySelector(".product-card__media img:not(.hover-img)");
+  const hoverImg = card.querySelector(".product-card__media img.hover-img");
+  if(mainImg && backSrc) mainImg.src = backSrc;
+  if(hoverImg && frontSrc) hoverImg.src = frontSrc;
+  card.querySelectorAll(".card-swatch").forEach(s => s.classList.remove("active"));
+  btn.classList.add("active");
+  card.querySelectorAll("a[href^='produit.html']").forEach(link => {
+    const url = new URL(link.getAttribute("href"), location.href);
+    url.searchParams.set("color", colorName);
+    link.setAttribute("href", url.pathname.split("/").pop() + url.search);
+  });
+}
+
 /* ---------- Rendu d'une grille de produits ---------- */
 function renderProductGrid(containerId, productList){
   const el = document.getElementById(containerId);
@@ -1740,7 +1948,17 @@ function renderProductGrid(containerId, productList){
     el.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--pierre);padding:48px 16px;">Aucun article disponible dans cette catégorie pour le moment.</p>';
     return;
   }
-  el.innerHTML = productList.map(p => `
+  el.innerHTML = productList.map(p => {
+    const swatchesHtml = (p.colors && p.colors.length) ? `
+      <div class="card-swatches" aria-label="Couleurs disponibles">
+        ${p.colors.map((c, idx) => {
+          const slug = c.toLowerCase();
+          const backImg = (p.gallery || []).find(g => g.includes("-back-" + slug + ".")) || p.image;
+          const frontImg = (p.gallery || []).find(g => g.includes("-front-" + slug + ".")) || p.hoverImage;
+          return `<button type="button" class="card-swatch card-swatch--${slug} ${idx === 0 ? 'active' : ''}" title="${c}" aria-label="Couleur ${c}" onclick="switchCardColor(event, this, '${backImg}', '${frontImg}', '${c}')"></button>`;
+        }).join("")}
+      </div>` : "";
+    return `
     <article class="product-card">
       <a href="produit.html?id=${p.id}" class="product-card__media">
         ${p.oldPrice ? '<span class="product-card__tag">Promo</span>' : ''}
@@ -1756,9 +1974,11 @@ function renderProductGrid(containerId, productList){
           <span class="price">${formatDA(p.price)}</span>
           ${p.oldPrice ? `<span class="price--old">${formatDA(p.oldPrice)}</span>` : ''}
         </div>
+        ${swatchesHtml}
       </div>
     </article>
-  `).join("");
+  `;
+  }).join("");
 }
 
 </script>

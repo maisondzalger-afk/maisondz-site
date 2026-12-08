@@ -327,6 +327,191 @@ h1,h2,h3,h4{
   font-weight:400;
 }
 
+.card-swatches{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  margin-top:4px;
+}
+.card-swatch{
+  width:13px;
+  height:13px;
+  padding:0;
+  border-radius:50%;
+  border:1px solid rgba(20,19,17,0.35);
+  background:#fff;
+  cursor:pointer;
+  position:relative;
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.card-swatch--noir{
+  background:#141311;
+  border-color:#141311;
+}
+.card-swatch--blanc{
+  background:#FFFFFF;
+  border-color:rgba(20,19,17,0.4);
+}
+.card-swatch:hover{
+  transform:scale(1.15);
+}
+.card-swatch.active{
+  box-shadow:0 0 0 2px var(--creme), 0 0 0 3.2px var(--noir);
+}
+.option-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:10px;
+}
+.option-head h4{
+  margin-bottom:0;
+}
+.size-guide-btn{
+  background:none;
+  border:none;
+  padding:2px 0;
+  font-family:var(--font-body);
+  font-size:0.78rem;
+  font-weight:700;
+  color:var(--noir);
+  text-decoration:underline;
+  text-underline-offset:3px;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  transition:color .18s ease;
+}
+.size-guide-btn:hover{
+  color:var(--carmin);
+}
+.sg-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(20,19,17,0.6);
+  z-index:80;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+.sg-overlay.open{
+  display:flex;
+}
+.sg-modal{
+  background:var(--creme);
+  color:var(--noir);
+  width:min(760px, 100%);
+  max-height:90vh;
+  overflow-y:auto;
+  border-radius:4px;
+  padding:28px 26px 26px;
+  position:relative;
+  box-shadow:0 24px 50px rgba(0,0,0,0.28);
+}
+.sg-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--ligne);
+  margin-bottom:18px;
+}
+.sg-head h3{
+  font-size:1.35rem;
+}
+.sg-close{
+  background:none;
+  border:none;
+  font-size:1.6rem;
+  line-height:1;
+  color:var(--noir);
+  padding:2px 6px;
+}
+.sg-tabs{
+  display:flex;
+  gap:8px;
+  margin-bottom:18px;
+}
+.sg-tab{
+  border:1px solid var(--ligne);
+  background:var(--creme-2);
+  color:var(--noir);
+  padding:7px 16px;
+  border-radius:999px;
+  font-size:0.76rem;
+  font-weight:700;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+}
+.sg-tab.active{
+  background:var(--noir);
+  color:var(--creme);
+  border-color:var(--noir);
+}
+.sg-body{
+  display:grid;
+  grid-template-columns:160px 1fr;
+  gap:22px;
+  align-items:center;
+}
+.sg-diagram{
+  background:#fff;
+  border:1px solid var(--ligne);
+  border-radius:4px;
+  padding:12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.sg-table-wrap{
+  overflow-x:auto;
+}
+.sg-table{
+  width:100%;
+  border-collapse:collapse;
+  background:#fff;
+  font-size:0.86rem;
+}
+.sg-table th{
+  background:#4A4A4A;
+  color:#fff;
+  font-weight:700;
+  text-align:center;
+  padding:11px 10px;
+  border:1px solid #3c3c3c;
+}
+.sg-table th:first-child{
+  text-align:left;
+  padding-left:14px;
+}
+.sg-table td{
+  padding:11px 10px;
+  text-align:center;
+  border:1px solid var(--ligne);
+  color:#444;
+  font-weight:500;
+}
+.sg-table td:first-child{
+  text-align:left;
+  padding-left:14px;
+  font-weight:700;
+  color:var(--noir);
+  white-space:nowrap;
+}
+.sg-note{
+  margin-top:14px;
+  font-size:0.78rem;
+  color:var(--pierre);
+}
+@media (max-width: 640px){
+  .sg-modal{ padding:20px 16px; }
+  .sg-body{ grid-template-columns:1fr; }
+  .sg-diagram{ max-width:170px; margin:0 auto; }
+}
+
 /* ---------- Boutique / editorial rows ---------- */
 .editorial-row{
   display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;
@@ -1197,9 +1382,11 @@ function renderCartDrawer(){
   wrap.innerHTML = items.map(i => {
     const p = getProduct(i.productId);
     if(!p) return "";
+    const slug = (i.color || "").toLowerCase();
+    const itemImg = (p.gallery || []).find(g => g.includes("-back-" + slug + ".")) || (p.gallery || []).find(g => g.includes("-" + slug + ".")) || p.image;
     return `
       <div class="cart-line">
-        <img src="${p.image}" alt="${p.name}">
+        <img src="${itemImg}" alt="${p.name}">
         <div class="cart-line__info">
           <h4>${p.name}</h4>
           <div class="cart-line__meta">${i.color} · ${i.size}</div>
@@ -1234,9 +1421,11 @@ function renderCartPage(){
   wrap.innerHTML = items.map(i => {
     const p = getProduct(i.productId);
     if(!p) return "";
+    const slug = (i.color || "").toLowerCase();
+    const itemImg = (p.gallery || []).find(g => g.includes("-back-" + slug + ".")) || (p.gallery || []).find(g => g.includes("-" + slug + ".")) || p.image;
     return `
       <div class="cart-line">
-        <img src="${p.image}" alt="${p.name}">
+        <img src="${itemImg}" alt="${p.name}">
         <div class="cart-line__info">
           <h4>${p.name}</h4>
           <div class="cart-line__meta">${i.color} · Taille ${i.size}</div>
@@ -1528,6 +1717,25 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
+/* ---------- Changement couleur depuis la grille ---------- */
+function switchCardColor(e, btn, backSrc, frontSrc, colorName){
+  e.preventDefault();
+  e.stopPropagation();
+  const card = btn.closest(".product-card");
+  if(!card) return;
+  const mainImg = card.querySelector(".product-card__media img:not(.hover-img)");
+  const hoverImg = card.querySelector(".product-card__media img.hover-img");
+  if(mainImg && backSrc) mainImg.src = backSrc;
+  if(hoverImg && frontSrc) hoverImg.src = frontSrc;
+  card.querySelectorAll(".card-swatch").forEach(s => s.classList.remove("active"));
+  btn.classList.add("active");
+  card.querySelectorAll("a[href^='produit.html']").forEach(link => {
+    const url = new URL(link.getAttribute("href"), location.href);
+    url.searchParams.set("color", colorName);
+    link.setAttribute("href", url.pathname.split("/").pop() + url.search);
+  });
+}
+
 /* ---------- Rendu d'une grille de produits ---------- */
 function renderProductGrid(containerId, productList){
   const el = document.getElementById(containerId);
@@ -1536,7 +1744,17 @@ function renderProductGrid(containerId, productList){
     el.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--pierre);padding:48px 16px;">Aucun article disponible dans cette catégorie pour le moment.</p>';
     return;
   }
-  el.innerHTML = productList.map(p => `
+  el.innerHTML = productList.map(p => {
+    const swatchesHtml = (p.colors && p.colors.length) ? `
+      <div class="card-swatches" aria-label="Couleurs disponibles">
+        ${p.colors.map((c, idx) => {
+          const slug = c.toLowerCase();
+          const backImg = (p.gallery || []).find(g => g.includes("-back-" + slug + ".")) || p.image;
+          const frontImg = (p.gallery || []).find(g => g.includes("-front-" + slug + ".")) || p.hoverImage;
+          return `<button type="button" class="card-swatch card-swatch--${slug} ${idx === 0 ? 'active' : ''}" title="${c}" aria-label="Couleur ${c}" onclick="switchCardColor(event, this, '${backImg}', '${frontImg}', '${c}')"></button>`;
+        }).join("")}
+      </div>` : "";
+    return `
     <article class="product-card">
       <a href="produit.html?id=${p.id}" class="product-card__media">
         ${p.oldPrice ? '<span class="product-card__tag">Promo</span>' : ''}
@@ -1552,18 +1770,156 @@ function renderProductGrid(containerId, productList){
           <span class="price">${formatDA(p.price)}</span>
           ${p.oldPrice ? `<span class="price--old">${formatDA(p.oldPrice)}</span>` : ''}
         </div>
+        ${swatchesHtml}
       </div>
     </article>
-  `).join("");
+  `;
+  }).join("");
 }
 
 </script>
+<div class="sg-overlay" id="sizeGuideModal" role="dialog" aria-modal="true" aria-labelledby="sgModalTitle">
+  <div class="sg-modal">
+    <div class="sg-head">
+      <h3 id="sgModalTitle">Guide des tailles</h3>
+      <button type="button" class="sg-close" onclick="closeSizeGuide()" aria-label="Fermer">×</button>
+    </div>
+    <div class="sg-tabs">
+      <button type="button" class="sg-tab" id="sgTabPulls" onclick="switchSizeGuideTab('pulls')">Pulls &amp; Sweatshirts</button>
+      <button type="button" class="sg-tab" id="sgTabTshirts" onclick="switchSizeGuideTab('tshirts')">T-shirts</button>
+    </div>
+    <div id="sgContentPulls" class="sg-body">
+      <div class="sg-diagram">
+        <svg viewBox="0 0 180 185" width="145" height="150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Schéma mesures pull">
+          <!-- Hoodie outline -->
+          <path d="M66 36 C66 16, 114 16, 114 36 C114 44, 106 49, 90 49 C74 49, 66 44, 66 36 Z" stroke="#222" stroke-width="2.2" fill="#fff"/>
+          <path d="M72 35 C72 22, 108 22, 108 35 C108 41, 101 44, 90 44 C79 44, 72 41, 72 35 Z" stroke="#222" stroke-width="1.5"/>
+          <path d="M66 43 L44 52 L24 146 L39 149 L52 84 L52 156 L128 156 L128 84 L141 149 L156 146 L136 52 L114 43" stroke="#222" stroke-width="2.2" stroke-linejoin="round" fill="#fff"/>
+          <!-- Cuffs & Hem -->
+          <line x1="25.5" y1="139" x2="40.5" y2="142" stroke="#222" stroke-width="1.8"/>
+          <line x1="139.5" y1="142" x2="154.5" y2="139" stroke="#222" stroke-width="1.8"/>
+          <line x1="52" y1="148" x2="128" y2="148" stroke="#222" stroke-width="1.8"/>
+          <!-- Kangaroo pocket -->
+          <path d="M64 148 L67 118 L113 118 L116 148" stroke="#222" stroke-width="1.6" fill="none"/>
+          <!-- Drawstrings -->
+          <line x1="84" y1="49" x2="84" y2="71" stroke="#222" stroke-width="1.5"/>
+          <line x1="96" y1="49" x2="96" y2="71" stroke="#222" stroke-width="1.5"/>
+          <!-- Line A (Chest width) -->
+          <line x1="52" y1="84" x2="128" y2="84" stroke="#D92B2B" stroke-width="1.8"/>
+          <text x="72" y="79" fill="#D92B2B" font-family="Work Sans, sans-serif" font-weight="800" font-size="13">A</text>
+          <!-- Line B (Length) -->
+          <line x1="108" y1="45" x2="108" y2="156" stroke="#D92B2B" stroke-width="1.8"/>
+          <text x="95" y="138" fill="#D92B2B" font-family="Work Sans, sans-serif" font-weight="800" font-size="13">B</text>
+          <!-- Line C (Sleeve) -->
+          <line x1="34" y1="50" x2="14" y2="144" stroke="#D92B2B" stroke-width="1.8"/>
+          <text x="4" y="102" fill="#D92B2B" font-family="Work Sans, sans-serif" font-weight="800" font-size="13">C</text>
+        </svg>
+      </div>
+      <div class="sg-table-wrap">
+        <table class="sg-table">
+          <thead>
+            <tr>
+              <th>Taille</th>
+              <th>S</th>
+              <th>M</th>
+              <th>L</th>
+              <th>XL</th>
+              <th>XXL</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>A – Largeur (cm)</td>
+              <td>53</td>
+              <td>57</td>
+              <td>60</td>
+              <td>63</td>
+              <td>67</td>
+            </tr>
+            <tr>
+              <td>B – Longueur (cm)</td>
+              <td>66</td>
+              <td>68</td>
+              <td>68</td>
+              <td>69</td>
+              <td>71</td>
+            </tr>
+            <tr>
+              <td>C – Manche (cm)</td>
+              <td>63</td>
+              <td>66</td>
+              <td>66</td>
+              <td>67</td>
+              <td>68</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div id="sgContentTshirts" class="sg-body" style="display:none;">
+      <div class="sg-diagram">
+        <svg viewBox="0 0 180 175" width="145" height="142" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Schéma mesures t-shirt">
+          <!-- T-shirt outline -->
+          <path d="M68 20 C74 28, 106 28, 112 20 L144 33 L162 76 L136 86 L126 62 L126 156 C102 160, 78 160, 54 156 L54 62 L44 86 L18 76 L36 33 Z" stroke="#222" stroke-width="2.5" stroke-linejoin="round" fill="#fff"/>
+          <path d="M68 20 C75 25, 105 25, 112 20" stroke="#222" stroke-width="1.6"/>
+          <!-- Line A (Chest width) -->
+          <line x1="54" y1="68" x2="126" y2="68" stroke="#D92B2B" stroke-width="1.8"/>
+          <text x="72" y="63" fill="#D92B2B" font-family="Work Sans, sans-serif" font-weight="800" font-size="13">A</text>
+          <!-- Line B (Length) -->
+          <line x1="106" y1="22" x2="106" y2="158" stroke="#D92B2B" stroke-width="1.8"/>
+          <text x="93" y="132" fill="#D92B2B" font-family="Work Sans, sans-serif" font-weight="800" font-size="13">B</text>
+        </svg>
+      </div>
+      <div class="sg-table-wrap">
+        <table class="sg-table">
+          <thead>
+            <tr>
+              <th>Taille</th>
+              <th>S</th>
+              <th>M</th>
+              <th>L</th>
+              <th>XL</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>A – Largeur (cm)</td>
+              <td>55</td>
+              <td>56</td>
+              <td>58</td>
+              <td>60</td>
+            </tr>
+            <tr>
+              <td>B – Longueur (cm)</td>
+              <td>69</td>
+              <td>71</td>
+              <td>73</td>
+              <td>75</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="sg-note">Mesures prises à plat en centimètres (tolérance ±1 à 2 cm). Si tu hésites entre deux tailles, prends la taille au-dessus pour un rendu plus oversize.</p>
+  </div>
+</div>
+
 <script>
   const params = new URLSearchParams(location.search);
   const product = getProduct(params.get("id")) || PRODUCTS[0];
-  let selectedColor = product.colors[0];
+  const requestedColor = params.get("color");
+  let selectedColor = (requestedColor && product.colors.includes(requestedColor)) ? requestedColor : product.colors[0];
   let selectedSize = null;
-  let activeImage = product.image;
+
+  function findImageForColor(colorName, preferFront){
+    const slug = colorName.toLowerCase();
+    const side = preferFront ? "-front-" : "-back-";
+    return product.gallery.find(src => src.includes(side + slug + "."))
+        || product.gallery.find(src => src.includes("-" + slug + "."))
+        || product.image;
+  }
+
+  let activeImage = findImageForColor(selectedColor, false);
 
   document.getElementById("pageTitle").textContent = product.name + " — Maison DZ";
 
@@ -1596,7 +1952,10 @@ function renderProductGrid(containerId, productList){
         </div>
 
         <div class="option-block">
-          <h4>Taille${selectedSize ? " — " + selectedSize : ""}</h4>
+          <div class="option-head">
+            <h4>Taille${selectedSize ? " — " + selectedSize : ""}</h4>
+            <button type="button" class="size-guide-btn" onclick="openSizeGuide()">📏 Guide des tailles</button>
+          </div>
           <div class="swatches">
             ${product.sizes.map(s => `<button class="swatch ${s === selectedSize ? 'active' : ''}" onclick="selectSize('${s}')">${s}</button>`).join("")}
           </div>
@@ -1620,8 +1979,22 @@ function renderProductGrid(containerId, productList){
     `;
   }
 
-  function setActiveImage(src){ activeImage = src; renderPDP(); }
-  function selectColor(c){ selectedColor = c; renderPDP(); }
+  function setActiveImage(src){
+    activeImage = src;
+    for(const c of product.colors){
+      if(src.includes("-" + c.toLowerCase() + ".")){
+        selectedColor = c;
+        break;
+      }
+    }
+    renderPDP();
+  }
+  function selectColor(c){
+    selectedColor = c;
+    const isFront = activeImage.includes("-front-");
+    activeImage = findImageForColor(c, isFront);
+    renderPDP();
+  }
   function selectSize(s){ selectedSize = s; renderPDP(); }
   let qty = 1;
   function changeQty(delta){
@@ -1634,8 +2007,42 @@ function renderProductGrid(containerId, productList){
     qty = 1;
   }
 
+  /* ---- Guide des tailles ---- */
+  function switchSizeGuideTab(cat){
+    const isPull = cat === "pulls";
+    document.getElementById("sgTabPulls")?.classList.toggle("active", isPull);
+    document.getElementById("sgTabTshirts")?.classList.toggle("active", !isPull);
+    const pEl = document.getElementById("sgContentPulls");
+    const tEl = document.getElementById("sgContentTshirts");
+    if(pEl) pEl.style.display = isPull ? "grid" : "none";
+    if(tEl) tEl.style.display = !isPull ? "grid" : "none";
+  }
+  function openSizeGuide(){
+    switchSizeGuideTab(product.category === "pulls" ? "pulls" : "tshirts");
+    document.getElementById("sizeGuideModal")?.classList.add("open");
+  }
+  function closeSizeGuide(){
+    document.getElementById("sizeGuideModal")?.classList.remove("open");
+  }
+  document.getElementById("sizeGuideModal")?.addEventListener("click", (e) => {
+    if(e.target.id === "sizeGuideModal") closeSizeGuide();
+  });
+  document.addEventListener("keydown", (e) => {
+    if(e.key === "Escape") closeSizeGuide();
+  });
+
+  /* ---- Suggestions dynamiques (même catégorie, variées selon le produit) ---- */
+  function getRelatedProducts(current){
+    const sameCat = PRODUCTS.filter(p => p.category === current.category && p.id !== current.id);
+    if(sameCat.length === 0) return PRODUCTS.filter(p => p.id !== current.id).slice(0, 4);
+    const curIdx = PRODUCTS.findIndex(p => p.id === current.id);
+    const offset = curIdx >= 0 ? curIdx % sameCat.length : 0;
+    const rotated = sameCat.slice(offset).concat(sameCat.slice(0, offset));
+    return rotated.slice(0, 4);
+  }
+
   renderPDP();
-  renderProductGrid("alsoLikeGrid", PRODUCTS.filter(p => p.id !== product.id).slice(0, 4));
+  renderProductGrid("alsoLikeGrid", getRelatedProducts(product));
 </script>
 </body>
 </html>
