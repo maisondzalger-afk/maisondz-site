@@ -4,7 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Politique de confidentialité — Maison DZ</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23141311%22/><text x=%2250%22 y=%2268%22 font-size=%2260%22 font-family=%22Arial Black,sans-serif%22 fill=%22%23C81E3A%22 text-anchor=%22middle%22>M</text></svg>">
+<link rel="icon" type="image/png" href="images/logo-maisondz.png">
+<link rel="apple-touch-icon" href="images/logo-maisondz.png">
+<meta property="og:site_name" content="Maison DZ">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Maison DZ — Streetwear authentique d'Algérie">
+<meta property="og:description" content="Collection hiver & classiques Maison DZ — Pulls et t-shirts inspirés de l'identité algérienne. Livraison dans les 58 wilayas, paiement à la livraison.">
+<meta property="og:image" content="images/og-maisondz.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Maison DZ — Streetwear authentique d'Algérie">
+<meta name="twitter:description" content="Collection hiver & classiques Maison DZ — Livraison dans les 58 wilayas, paiement à la livraison.">
+<meta name="twitter:image" content="images/og-maisondz.jpg">
 <style>
 /* ==========================================================================
    MAISON DZ — Design system
@@ -632,6 +642,219 @@ h1,h2,h3,h4{
 .qty-stepper span{ min-width:24px; text-align:center; font-size:0.85rem; }
 .cart-line__remove{ background:none; border:none; color:var(--carmin); font-size:0.76rem; text-decoration:underline; margin-top:8px; }
 .cart-empty{ text-align:center; padding:60px 10px; color:var(--pierre); }
+.wa-float{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  z-index:55;
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  background:#141311;
+  color:#F6F3EC;
+  border:1px solid rgba(246,243,236,0.18);
+  box-shadow:0 8px 24px rgba(0,0,0,0.22);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:transform .2s ease, background .2s ease;
+}
+.wa-float:hover{
+  transform:translateY(-2px);
+  background:#1F7A4C;
+  color:#fff;
+}
+.wa-float svg{
+  width:21px;
+  height:21px;
+}
+.pdp-head-row{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+}
+.pdp-share-btn{
+  flex:none;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:var(--creme-2);
+  border:1px solid var(--ligne);
+  color:var(--noir);
+  padding:8px 13px;
+  border-radius:999px;
+  font-size:0.75rem;
+  font-weight:700;
+  letter-spacing:0.04em;
+  text-transform:uppercase;
+  transition:border-color .18s ease, background .18s ease;
+}
+.pdp-share-btn:hover{
+  border-color:var(--noir);
+  background:#fff;
+}
+.pdp-stock-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--creme-2);
+  border:1px solid var(--ligne);
+  border-radius:var(--radius);
+  padding:8px 12px;
+  font-size:0.78rem;
+  font-weight:600;
+  color:var(--noir);
+  margin-bottom:20px;
+}
+.pdp-stock-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--carmin);
+  flex:none;
+  box-shadow:0 0 0 3px rgba(217,43,43,0.18);
+}
+.mobile-sticky-bar{
+  display:none;
+}
+@media (max-width: 768px){
+  body.has-sticky-bar{
+    padding-bottom:74px;
+  }
+  body.has-sticky-bar .wa-float{
+    bottom:84px;
+  }
+  .mobile-sticky-bar{
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:0;
+    z-index:54;
+    background:rgba(246,243,236,0.97);
+    backdrop-filter:blur(10px);
+    border-top:1px solid var(--ligne);
+    padding:10px 16px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    box-shadow:0 -6px 20px rgba(0,0,0,0.08);
+  }
+  .mobile-sticky-bar__meta{
+    min-width:0;
+  }
+  .mobile-sticky-bar__title{
+    font-size:0.76rem;
+    font-weight:700;
+    text-transform:uppercase;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    color:var(--noir);
+  }
+  .mobile-sticky-bar__price{
+    font-size:0.86rem;
+    font-weight:700;
+    color:var(--carmin);
+  }
+  .mobile-sticky-bar .btn{
+    padding:12px 20px;
+    font-size:0.76rem;
+    flex:none;
+  }
+}
+.ugc-section{
+  padding:72px 0 80px;
+  border-top:1px solid var(--ligne);
+}
+.ugc-grid{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:18px;
+}
+.ugc-card{
+  position:relative;
+  border-radius:var(--radius);
+  overflow:hidden;
+  aspect-ratio:3/4;
+  background:var(--noir);
+  display:block;
+}
+.ugc-card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .45s ease;
+}
+.ugc-card:hover img{
+  transform:scale(1.04);
+}
+.ugc-card__overlay{
+  position:absolute;
+  inset:auto 0 0 0;
+  padding:28px 14px 13px;
+  background:linear-gradient(to top, rgba(20,19,17,0.88) 0%, rgba(20,19,17,0.45) 60%, transparent 100%);
+  color:#F6F3EC;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+.ugc-card__handle{
+  font-size:0.78rem;
+  font-weight:700;
+  letter-spacing:0.02em;
+  color:#fff;
+}
+.ugc-card__item{
+  font-size:0.72rem;
+  color:rgba(246,243,236,0.82);
+}
+@media (max-width: 900px){
+  .ugc-grid{
+    grid-template-columns:repeat(2, 1fr);
+    gap:12px;
+  }
+}
+
+.ship-bar{
+  background:var(--creme-2);
+  border:1px solid var(--ligne);
+  border-radius:var(--radius);
+  padding:11px 14px;
+  margin-bottom:14px;
+}
+.ship-bar__text{
+  font-size:0.78rem;
+  font-weight:600;
+  color:var(--noir);
+  margin-bottom:7px;
+  line-height:1.35;
+}
+.ship-bar__text strong{
+  color:var(--carmin);
+}
+.ship-bar.unlocked .ship-bar__text strong{
+  color:#1F7A4C;
+}
+.ship-bar__track{
+  width:100%;
+  height:6px;
+  background:rgba(20,19,17,0.12);
+  border-radius:999px;
+  overflow:hidden;
+}
+.ship-bar__fill{
+  height:100%;
+  width:0%;
+  background:var(--carmin);
+  border-radius:999px;
+  transition:width .35s ease, background .25s ease;
+}
+.ship-bar.unlocked .ship-bar__fill{
+  background:#1F7A4C;
+}
+
 .cart-drawer__foot{ padding:22px 24px; border-top:1px solid var(--ligne); }
 .cart-subtotal{ display:flex; justify-content:space-between; font-weight:700; margin-bottom:16px; font-size:1.05rem; }
 
@@ -760,7 +983,7 @@ h1,h2,h3,h4{
 
 <header class="site-header">
   <div class="container">
-    <a href="index.html" class="logo">MAISON<span>DZ</span></a>
+    <a href="index.html" class="logo" style="display:inline-flex;align-items:center;gap:10px;"><img src="images/logo-maisondz.png" alt="Logo Maison DZ" style="width:32px;height:32px;border-radius:50%;object-fit:cover;border:1px solid rgba(20,19,17,0.15);"><span>MAISON<span>DZ</span></span></a>
     <nav class="main-nav">
       <a href="index.html">Accueil</a>
       <a href="catalogue.html">Catalogue</a>
@@ -842,6 +1065,10 @@ h1,h2,h3,h4{
   </div>
   <div class="cart-drawer__items" id="cartDrawerItems"></div>
   <div class="cart-drawer__foot" id="cartDrawerFoot">
+    <div class="ship-bar" id="drawerShipBar">
+      <div class="ship-bar__text" id="drawerShipText"></div>
+      <div class="ship-bar__track"><div class="ship-bar__fill" id="drawerShipFill"></div></div>
+    </div>
     <div class="cart-subtotal"><span>Sous-total</span><span id="cartDrawerSubtotal">DA 0.00</span></div>
     <a href="panier.html" class="btn btn--carmin btn--block">Voir le panier</a>
   </div>
@@ -1326,6 +1553,33 @@ function setQty(key, qty){
 
 function removeLine(key){ setQty(key, 0); }
 
+const FREE_SHIP_THRESHOLD = 6800;
+const FREE_SHIP_MAX_CAP = 600;
+
+function updateShippingProgressBars(){
+  const subtotal = cartTotal();
+  const remaining = Math.max(0, FREE_SHIP_THRESHOLD - subtotal);
+  const pct = Math.min(100, Math.round((subtotal / FREE_SHIP_THRESHOLD) * 100));
+  const unlocked = subtotal >= FREE_SHIP_THRESHOLD;
+
+  const msg = unlocked
+    ? '🎉 <strong>Livraison offerte débloquée</strong> (jusqu’à 600 DA offerts) !'
+    : `Plus que <strong>${formatDA(remaining)}</strong> pour débloquer la <strong>livraison offerte</strong>`;
+
+  [
+    ["drawerShipBar", "drawerShipText", "drawerShipFill"],
+    ["pageShipBar", "pageShipText", "pageShipFill"]
+  ].forEach(([barId, textId, fillId]) => {
+    const bar = document.getElementById(barId);
+    const text = document.getElementById(textId);
+    const fill = document.getElementById(fillId);
+    if(!bar || !text || !fill) return;
+    bar.classList.toggle("unlocked", unlocked);
+    text.innerHTML = msg;
+    fill.style.width = pct + "%";
+  });
+}
+
 function cartTotal(){
   const items = readCart();
   return items.reduce((sum, i) => {
@@ -1392,6 +1646,7 @@ function renderCartDrawer(){
 
   const subtotalEl = document.getElementById("cartDrawerSubtotal");
   if(subtotalEl) subtotalEl.textContent = formatDA(cartTotal());
+  updateShippingProgressBars();
 }
 
 /* ---------- Cart page (panier.html) ---------- */
@@ -1690,6 +1945,21 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  /* ---- Bulle WhatsApp discrète ---- */
+  const waBtn = document.getElementById("waFloatBtn");
+  if(waBtn){
+    waBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      let msg = "Salam Maison DZ, j'ai une question concernant vos articles.";
+      if(typeof product !== "undefined" && product && product.name){
+        msg = `Salam Maison DZ, j'ai une question sur le modèle ${product.name}.`;
+      }
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      const win = window.open(url, "_blank", "noopener");
+      if(!win) window.location.href = url;
+    });
+  }
+
   /* ---- Année footer ---- */
   document.querySelectorAll(".js-year").forEach(el => {
     el.textContent = new Date().getFullYear();
@@ -1767,5 +2037,8 @@ function renderProductGrid(containerId, productList){
 }
 
 </script>
+<a href="#" class="wa-float" id="waFloatBtn" aria-label="Une question sur WhatsApp ?" title="Discuter sur WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0a11.9 11.9 0 0 0-10.3 17.9L0 24l6.3-1.6A11.9 11.9 0 0 0 12 24a11.9 11.9 0 0 0 8.5-20.5ZM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6Zm5.4-7.3c-.3-.2-1.8-.9-2-.9-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4Z"/></svg>
+</a>
 </body>
 </html>
