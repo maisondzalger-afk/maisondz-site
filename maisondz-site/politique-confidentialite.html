@@ -5,7 +5,520 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Politique de confidentialité — Maison DZ</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23141311%22/><text x=%2250%22 y=%2268%22 font-size=%2260%22 font-family=%22Arial Black,sans-serif%22 fill=%22%23C81E3A%22 text-anchor=%22middle%22>M</text></svg>">
-<link rel="stylesheet" href="css/style.css">
+<style>
+/* ==========================================================================
+   MAISON DZ — Design system
+   Palette : asphalte, papier, carmin (drapeau), sable-or (Sahara), pierre
+   Display : Anton (condensé, énergie street) — Body : Work Sans
+   Signature : frise géométrique (zellige) en diviseur + tampon circulaire prix
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+
+:root{
+  --noir: #141311;
+  --noir-2: #1d1b17;
+  --creme: #F6F2E7;
+  --creme-2: #EDE6D6;
+  --carmin: #C81E3A;
+  --carmin-dark: #9c1730;
+  --or: #E2A63B;
+  --pierre: #8B8478;
+  --pierre-clair: #C9C2B2;
+  --ligne: rgba(20,19,17,0.12);
+  --ligne-clair: rgba(246,242,231,0.16);
+
+  --font-display: 'Anton', 'Arial Narrow', sans-serif;
+  --font-body: 'Work Sans', sans-serif;
+
+  --radius: 2px;
+  --container: 1240px;
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  background:var(--creme);
+  color:var(--noir);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+img{ max-width:100%; display:block; image-orientation: from-image; }
+a{ color:inherit; text-decoration:none; }
+ul{ list-style:none; margin:0; padding:0; }
+button{ font-family:inherit; cursor:pointer; }
+input, textarea, select{ font-family:inherit; font-size:1rem; }
+
+h1,h2,h3,h4{
+  font-family:var(--font-display);
+  font-weight:400;
+  letter-spacing:0.01em;
+  line-height:1.02;
+  margin:0;
+  text-transform:uppercase;
+}
+
+.container{ max-width:var(--container); margin:0 auto; padding:0 24px; }
+
+:focus-visible{ outline:3px solid var(--carmin); outline-offset:2px; }
+
+.eyebrow{
+  font-family:var(--font-body);
+  font-weight:700;
+  font-size:0.72rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--carmin);
+}
+
+/* ---------- Frise signature (zellige) ---------- */
+.frise{
+  height:14px;
+  width:100%;
+  background-image:
+    linear-gradient(135deg, var(--carmin) 25%, transparent 25%),
+    linear-gradient(225deg, var(--carmin) 25%, transparent 25%),
+    linear-gradient(45deg, var(--carmin) 25%, transparent 25%),
+    linear-gradient(315deg, var(--carmin) 25%, transparent 25%);
+  background-position: 14px 0, 14px 0, 0 0, 0 0;
+  background-size: 14px 14px;
+  background-repeat: repeat-x;
+  background-color: var(--or);
+}
+.frise--dark{ background-color: var(--noir-2); }
+
+/* ---------- Top promo bar ---------- */
+.promo-bar{
+  background:var(--noir);
+  color:var(--creme);
+  text-align:center;
+  font-size:0.78rem;
+  letter-spacing:0.04em;
+  padding:9px 16px;
+}
+.promo-bar s{ opacity:0.5; }
+.promo-bar strong{ color:var(--or); }
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky; top:0; z-index:40;
+  background:var(--creme);
+  border-bottom:1px solid var(--ligne);
+}
+.site-header .container{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:24px; padding-top:16px; padding-bottom:16px;
+}
+.logo{
+  font-family:var(--font-display);
+  font-size:1.6rem;
+  letter-spacing:0.02em;
+  display:flex; align-items:baseline; gap:8px;
+}
+.logo span{ color:var(--carmin); }
+
+.main-nav{ display:flex; gap:32px; }
+.main-nav a{
+  font-size:0.82rem;
+  font-weight:600;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  position:relative;
+  padding:4px 0;
+}
+.main-nav a::after{
+  content:''; position:absolute; left:0; right:100%; bottom:-2px; height:2px;
+  background:var(--carmin); transition:right .25s ease;
+}
+.main-nav a:hover::after, .main-nav a.active::after{ right:0; }
+.main-nav a.active{ color:var(--carmin); }
+
+.header-actions{ display:flex; align-items:center; gap:18px; }
+.icon-btn{
+  background:none; border:none; padding:6px; position:relative;
+  display:flex; align-items:center; justify-content:center;
+  color:var(--noir);
+}
+.icon-btn svg{ width:22px; height:22px; }
+.cart-count{
+  position:absolute; top:-2px; right:-2px;
+  background:var(--carmin); color:#fff;
+  font-size:0.62rem; font-weight:700;
+  min-width:16px; height:16px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  padding:0 2px;
+}
+.menu-toggle{ display:none; }
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  font-family:var(--font-body);
+  font-weight:700;
+  font-size:0.82rem;
+  letter-spacing:0.06em;
+  text-transform:uppercase;
+  padding:15px 30px;
+  border:2px solid var(--noir);
+  border-radius:var(--radius);
+  background:var(--noir);
+  color:var(--creme);
+  transition:transform .18s ease, background .18s ease, color .18s ease, border-color .18s ease;
+  white-space:nowrap;
+}
+.btn:hover{ transform:translateY(-2px); }
+.btn--ghost{ background:transparent; color:var(--noir); }
+.btn--ghost:hover{ background:var(--noir); color:var(--creme); }
+.btn--carmin{ background:var(--carmin); border-color:var(--carmin); color:#fff; }
+.btn--carmin:hover{ background:var(--carmin-dark); border-color:var(--carmin-dark); }
+.btn--on-dark{ border-color:var(--creme); background:transparent; color:var(--creme); }
+.btn--on-dark:hover{ background:var(--creme); color:var(--noir); }
+.btn--block{ width:100%; }
+.btn:disabled{ opacity:0.4; cursor:not-allowed; transform:none; }
+
+/* ---------- Hero ---------- */
+.hero{
+  background:var(--noir);
+}
+.hero-media{
+  position:relative;
+  width:100%;
+  aspect-ratio: 3 / 4;
+  overflow:hidden;
+}
+.hero-media img{ width:100%; height:100%; object-fit:cover; }
+.hero-media::after{
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(20,19,17,0.15) 0%, rgba(20,19,17,0.55) 100%);
+}
+.hero-overlay{
+  position:absolute; inset:0; z-index:2;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; padding:24px;
+}
+.hero-overlay h1{
+  font-size:clamp(2.6rem, 9vw, 5.6rem);
+  color:#fff;
+  text-shadow:0 2px 18px rgba(0,0,0,0.35);
+}
+.hero-divider{
+  width:130px; height:3px; background:var(--or);
+  margin:20px 0 18px;
+}
+.hero-overlay p{
+  color:#fff;
+  font-size:1.05rem;
+  margin-bottom:30px;
+  text-shadow:0 1px 10px rgba(0,0,0,0.35);
+}
+.btn--pill{
+  display:inline-flex; align-items:center; justify-content:center;
+  background:var(--or); color:var(--noir);
+  border:none; border-radius:999px;
+  padding:18px 44px;
+  font-family:var(--font-body); font-weight:700;
+  font-size:0.95rem;
+  transition:transform .18s ease, background .18s ease;
+}
+.btn--pill:hover{ background:#eab655; transform:translateY(-2px); }
+
+@media (min-width: 900px){
+  .hero-media{ aspect-ratio: 21 / 9; }
+}
+
+/* ---------- Section headers ---------- */
+.section{ padding:88px 0; }
+.section--tight{ padding:64px 0; }
+.section-head{
+  display:flex; align-items:flex-end; justify-content:space-between;
+  gap:24px; margin-bottom:44px; flex-wrap:wrap;
+}
+.section-head h2{ font-size:clamp(2rem, 4vw, 3rem); margin-top:8px; }
+.section-head p{ color:var(--pierre); max-width:48ch; }
+
+/* ---------- Product grid ---------- */
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:28px;
+}
+.product-card{
+  position:relative;
+  background:var(--creme-2);
+  border-radius:var(--radius);
+  overflow:hidden;
+  transition:transform .22s ease, box-shadow .22s ease;
+}
+.product-card:hover{ transform:translateY(-6px); box-shadow:0 20px 34px rgba(20,19,17,0.14); }
+.product-card__media{
+  position:relative;
+  aspect-ratio:4/5;
+  overflow:hidden;
+  background:#fff;
+}
+.product-card__media img{
+  width:100%; height:100%; object-fit:contain;
+  transition:opacity .35s ease, transform .5s ease;
+}
+.product-card__media img.hover-img{ position:absolute; inset:0; opacity:0; }
+.product-card:hover .hover-img{ opacity:1; }
+.product-card__tag{
+  position:absolute; top:12px; left:12px;
+  background:var(--carmin); color:#fff;
+  font-size:0.68rem; font-weight:700; letter-spacing:0.06em;
+  text-transform:uppercase;
+  padding:5px 10px; border-radius:20px;
+}
+.product-card__body{ padding:18px 18px 22px; }
+.product-card__body h3{
+  font-family:var(--font-body); text-transform:none;
+  font-weight:700; font-size:1rem; line-height:1.3; letter-spacing:0; margin-bottom:8px;
+  color:var(--noir);
+}
+.product-card__body h3 a{ color:inherit; }
+.price-row{ display:flex; align-items:baseline; gap:10px; margin-bottom:14px; }
+.price{ font-weight:800; font-size:1.05rem; }
+.price--old{ color:var(--pierre); text-decoration:line-through; font-size:0.88rem; font-weight:500; }
+
+/* ---------- Boutique / editorial rows ---------- */
+.editorial-row{
+  display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center;
+}
+.editorial-row + .editorial-row{ margin-top:80px; }
+.editorial-row.reverse .editorial-media{ order:2; }
+.editorial-media{ border-radius:var(--radius); overflow:hidden; aspect-ratio:5/4; }
+.editorial-media img{ width:100%; height:100%; object-fit:cover; }
+.editorial-copy .eyebrow{ margin-bottom:12px; display:block; }
+.editorial-copy h3{ font-size:clamp(1.6rem,3vw,2.2rem); margin-bottom:16px; }
+.editorial-copy p{ color:var(--pierre); max-width:44ch; margin-bottom:22px; }
+
+/* ---------- FAQ ---------- */
+.faq-wrap{ max-width:840px; margin:0 auto; }
+.faq-cat{ margin-bottom:8px; }
+.faq-cat > h4{
+  font-family:var(--font-body); text-transform:uppercase;
+  font-size:0.78rem; letter-spacing:0.12em; font-weight:800;
+  color:var(--carmin); margin:40px 0 6px;
+}
+.faq-item{ border-bottom:1px solid var(--ligne); }
+.faq-q{
+  width:100%; background:none; border:none; text-align:left;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:18px 2px; font-weight:600; font-size:1rem; gap:16px;
+}
+.faq-q .plus{
+  flex:none; width:22px; height:22px; position:relative;
+}
+.faq-q .plus::before, .faq-q .plus::after{
+  content:''; position:absolute; background:var(--noir);
+  top:50%; left:50%; transform:translate(-50%,-50%);
+}
+.faq-q .plus::before{ width:14px; height:2px; }
+.faq-q .plus::after{ width:2px; height:14px; transition:transform .25s ease, opacity .25s ease; }
+.faq-item.open .plus::after{ transform:translate(-50%,-50%) rotate(90deg); opacity:0; }
+.faq-a{
+  max-height:0; overflow:hidden; transition:max-height .3s ease;
+  color:var(--pierre); font-size:0.94rem;
+}
+.faq-a p{ padding:0 2px 18px; margin:0; }
+.faq-item.open .faq-a{ max-height:260px; }
+
+/* ---------- Newsletter band ---------- */
+.newsletter{
+  background:var(--noir); color:var(--creme);
+  padding:70px 0; text-align:center;
+}
+.newsletter h2{ font-size:clamp(1.8rem,3.4vw,2.6rem); }
+.newsletter p{ color:var(--pierre-clair); margin:12px 0 26px; }
+.newsletter-form{
+  display:flex; max-width:420px; margin:0 auto; gap:0;
+  border:2px solid var(--creme); border-radius:var(--radius); overflow:hidden;
+}
+.newsletter-form input{
+  flex:1; background:none; border:none; padding:14px 16px;
+  color:var(--creme); font-size:0.92rem;
+}
+.newsletter-form input::placeholder{ color:var(--pierre-clair); }
+.newsletter-form button{
+  background:var(--carmin); border:none; color:#fff; font-weight:700;
+  padding:0 22px; font-size:0.82rem; letter-spacing:0.06em; text-transform:uppercase;
+}
+
+/* ---------- Footer ---------- */
+.site-footer{ background:var(--noir-2); color:var(--pierre-clair); padding:60px 0 26px; }
+.footer-grid{
+  display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:32px;
+  padding-bottom:40px; border-bottom:1px solid var(--ligne-clair);
+}
+.footer-grid h5{
+  color:var(--creme); font-size:0.75rem; letter-spacing:0.1em;
+  text-transform:uppercase; margin-bottom:16px; font-weight:700;
+}
+.footer-grid a, .footer-grid p{ font-size:0.9rem; display:block; margin-bottom:10px; color:var(--pierre-clair); }
+.footer-grid a:hover{ color:var(--creme); }
+.footer-logo{ font-family:var(--font-display); font-size:1.4rem; color:var(--creme); margin-bottom:12px; }
+.footer-social{ display:flex; gap:14px; margin-top:14px; }
+.footer-social a{
+  width:36px; height:36px; border:1px solid var(--ligne-clair); border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+}
+.footer-social svg{ width:16px; height:16px; }
+.footer-bottom{
+  display:flex; justify-content:space-between; align-items:center;
+  padding-top:22px; font-size:0.78rem; flex-wrap:wrap; gap:10px;
+}
+
+/* ---------- Cart drawer ---------- */
+.cart-overlay{
+  position:fixed; inset:0; background:rgba(20,19,17,0.5);
+  opacity:0; pointer-events:none; transition:opacity .25s ease; z-index:60;
+}
+.cart-overlay.open{ opacity:1; pointer-events:auto; }
+.cart-drawer{
+  position:fixed; top:0; right:0; height:100%; width:min(420px, 92vw);
+  background:var(--creme); z-index:61;
+  transform:translateX(100%); transition:transform .3s ease;
+  display:flex; flex-direction:column;
+}
+.cart-drawer.open{ transform:translateX(0); }
+.cart-drawer__head{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:22px 24px; border-bottom:1px solid var(--ligne);
+}
+.cart-drawer__head h3{ font-size:1.1rem; }
+.cart-drawer__close{ background:none; border:none; font-size:1.4rem; line-height:1; }
+.cart-drawer__items{ flex:1; overflow-y:auto; padding:16px 24px; }
+.cart-line{ display:flex; gap:14px; padding:16px 0; border-bottom:1px solid var(--ligne); }
+.cart-line img{ width:70px; height:88px; object-fit:cover; border-radius:var(--radius); background:var(--creme-2); }
+.cart-line__info{ flex:1; }
+.cart-line__info h4{ font-family:var(--font-body); text-transform:none; font-weight:700; font-size:0.92rem; margin-bottom:2px;}
+.cart-line__meta{ color:var(--pierre); font-size:0.8rem; margin-bottom:8px; }
+.qty-stepper{ display:inline-flex; align-items:center; border:1px solid var(--ligne); border-radius:var(--radius); }
+.qty-stepper button{ background:none; border:none; width:26px; height:26px; font-size:1rem; }
+.qty-stepper span{ min-width:24px; text-align:center; font-size:0.85rem; }
+.cart-line__remove{ background:none; border:none; color:var(--carmin); font-size:0.76rem; text-decoration:underline; margin-top:8px; }
+.cart-empty{ text-align:center; padding:60px 10px; color:var(--pierre); }
+.cart-drawer__foot{ padding:22px 24px; border-top:1px solid var(--ligne); }
+.cart-subtotal{ display:flex; justify-content:space-between; font-weight:700; margin-bottom:16px; font-size:1.05rem; }
+
+/* ---------- Catalogue toolbar ---------- */
+.cat-hero{ background:var(--noir); color:var(--creme); padding:70px 0 46px; text-align:center; }
+.cat-hero h1{ font-size:clamp(2.6rem,6vw,4rem); }
+.cat-hero p{ color:var(--pierre-clair); margin-top:12px; }
+.cat-filters{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:36px;
+}
+.cat-filter{
+  border:1px solid var(--ligne);
+  background:var(--creme-2);
+  color:var(--noir);
+  padding:10px 22px;
+  border-radius:999px;
+  font-size:0.82rem;
+  font-weight:700;
+  letter-spacing:0.05em;
+  text-transform:uppercase;
+  transition:background .18s ease, color .18s ease, border-color .18s ease;
+}
+.cat-filter:hover{ border-color:var(--noir); }
+.cat-filter.active{ background:var(--noir); color:var(--creme); border-color:var(--noir); }
+
+/* ---------- Product detail ---------- */
+.pdp{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:64px; padding:56px 0 20px; }
+.pdp-gallery__main{ aspect-ratio:4/5; border-radius:var(--radius); overflow:hidden; background:#fff; margin-bottom:14px; }
+.pdp-gallery__main img{ width:100%; height:100%; object-fit:contain; }
+.pdp-gallery__thumbs{ display:grid; grid-template-columns:repeat(5,1fr); gap:10px; }
+.pdp-gallery__thumbs button{ padding:0; border:2px solid transparent; border-radius:var(--radius); overflow:hidden; background:#fff; aspect-ratio:4/5; }
+.pdp-gallery__thumbs button.active{ border-color:var(--carmin); }
+.pdp-gallery__thumbs img{ width:100%; height:100%; object-fit:contain; }
+.pdp-info .eyebrow{ margin-bottom:10px; display:block; }
+.pdp-info h1{ font-family:var(--font-body); text-transform:none; font-weight:800; font-size:1.7rem; letter-spacing:0; margin-bottom:12px; }
+.pdp-price{ display:flex; align-items:baseline; gap:12px; font-size:1.4rem; font-weight:800; margin-bottom:22px; }
+.pdp-desc{ color:var(--pierre); margin-bottom:28px; white-space:pre-line; }
+.option-block{ margin-bottom:24px; }
+.option-block h4{ font-family:var(--font-body); text-transform:uppercase; font-size:0.76rem; letter-spacing:0.1em; font-weight:800; margin-bottom:10px; }
+.swatches{ display:flex; gap:10px; flex-wrap:wrap; }
+.swatch{
+  border:1px solid var(--ligne); background:var(--creme-2);
+  padding:9px 16px; border-radius:20px; font-size:0.85rem; font-weight:600;
+}
+.swatch.active{ background:var(--noir); color:var(--creme); border-color:var(--noir); }
+.pdp-qty-row{ display:flex; gap:14px; margin-bottom:16px; }
+.pdp-trust{ margin-top:26px; border-top:1px solid var(--ligne); padding-top:20px; display:grid; gap:10px; font-size:0.86rem; color:var(--pierre); }
+.pdp-trust li{ display:flex; gap:10px; align-items:flex-start; }
+
+/* ---------- Contact / checkout forms ---------- */
+.form-page{ padding:70px 0 100px; }
+.form-grid{ display:grid; grid-template-columns:1fr 1fr; gap:60px; }
+.field{ margin-bottom:18px; }
+.field label{ display:block; font-size:0.78rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; margin-bottom:8px; }
+.field input, .field select, .field textarea{
+  width:100%; padding:13px 14px; border:1px solid var(--ligne);
+  border-radius:var(--radius); background:#fff;
+}
+.field textarea{ resize:vertical; min-height:110px; }
+.row-2{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+
+/* ---------- Panier page ---------- */
+.cart-page{ display:grid; grid-template-columns:1.3fr 0.9fr; gap:50px; padding:60px 0 100px; align-items:start; }
+.summary-box{ background:var(--creme-2); border-radius:var(--radius); padding:26px; position:sticky; top:100px; }
+.summary-box h3{ font-size:1.1rem; margin-bottom:18px; }
+.summary-row{ display:flex; justify-content:space-between; font-size:0.92rem; margin-bottom:10px; color:var(--pierre); }
+.summary-row.total{ color:var(--noir); font-weight:800; font-size:1.1rem; border-top:1px solid var(--ligne); padding-top:14px; margin-top:14px; }
+
+/* ---------- Badges (used sitewide) ---------- */
+.badge-row{ display:flex; gap:26px; flex-wrap:wrap; padding:26px 0; border-top:1px solid var(--ligne); border-bottom:1px solid var(--ligne); }
+.badge-row .badge{ display:flex; align-items:center; gap:10px; font-size:0.82rem; font-weight:600; color:var(--pierre); }
+.badge-row .badge svg{ width:20px; height:20px; color:var(--carmin); flex:none; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px){
+  .site-header{ position:sticky; }
+  .main-nav{ display:none; }
+  .main-nav.nav-open{
+    display:flex;
+    position:absolute;
+    top:100%; left:0; right:0;
+    flex-direction:column;
+    gap:0;
+    background:var(--creme);
+    border-bottom:1px solid var(--ligne);
+    box-shadow:0 16px 28px rgba(20,19,17,0.12);
+    padding:8px 24px 16px;
+    z-index:50;
+  }
+  .main-nav.nav-open a{
+    padding:16px 0;
+    border-bottom:1px solid var(--ligne);
+  }
+  .main-nav.nav-open a::after{ display:none; }
+  .menu-toggle{ display:flex; background:none; border:none; }
+  .product-grid{ grid-template-columns:repeat(2,1fr); }
+  .hero-overlay p{ max-width:32ch; }
+  .editorial-row, .editorial-row.reverse{ grid-template-columns:1fr; }
+  .editorial-row.reverse .editorial-media{ order:0; }
+  .editorial-row + .editorial-row{ margin-top:56px; }
+  .pdp{ grid-template-columns:1fr; gap:36px; padding-top:32px; }
+  .form-grid{ grid-template-columns:1fr; gap:10px; }
+  .cart-page{ grid-template-columns:1fr; }
+  .summary-box{ position:static; }
+  .footer-grid{ grid-template-columns:1fr 1fr; }
+}
+@media (max-width: 600px){
+  .product-grid{ grid-template-columns:repeat(2,1fr); gap:16px; }
+  .section{ padding:56px 0; }
+  .row-2{ grid-template-columns:1fr; }
+  .footer-grid{ grid-template-columns:1fr; }
+}
+
+</style>
 </head>
 <body>
 
@@ -98,8 +611,886 @@
   </div>
 </aside>
 
-<script src="js/products.js"></script>
-<script src="js/cart.js"></script>
-<script src="js/main.js"></script>
+<script>
+/* ==========================================================================
+   Catalogue produits — MAISON DZ
+   Pour ajouter un produit : copie un bloc, change le "id" (unique, sans espace),
+   la "category" ("tshirts" ou "pulls") et les infos.
+   ========================================================================== */
+
+const PRODUCTS = [
+  {
+    id: "no-risk-no-risq",
+    name: "Tee-shirt No Risk No Risq",
+    category: "tshirts",
+    price: 2900,
+    oldPrice: 4200,
+    colors: ["Blanc", "Noir"],
+    sizes: ["S", "M", "L", "XL"],
+    tagline: "Message direct",
+    description: "Prendre des risques, avancer, tenter. Parce que rien n'arrive sans mouvement.\n\n« No risk, no risq » joue sur deux idées : l'action et ce qui est écrit.\n\nUn message simple, direct, entre ambition et réalité.",
+    image: "images/norisk-front-blanc.png",
+    hoverImage: "images/norisk-back-blanc.png",
+    gallery: [
+      "images/norisk-front-blanc.png",
+      "images/norisk-back-blanc.png",
+      "images/norisk-front-noir.png",
+      "images/norisk-back-noir.png"
+    ]
+  },
+  {
+    id: "mektoub",
+    name: "Tee-shirt Mektoub",
+    category: "tshirts",
+    price: 2900,
+    oldPrice: 4200,
+    colors: ["Noir", "Blanc"],
+    sizes: ["S", "M", "L", "XL"],
+    tagline: "Ce qui est écrit",
+    description: "Un mot, une idée. « Mektoub », ce qui est écrit, ce qui arrive, ce qui devait être.\n\nEntre acceptation et confiance, un rappel discret que tout a son sens, même quand on ne le voit pas encore.",
+    image: "images/mektoub-front-noir.png",
+    hoverImage: "images/mektoub-back-noir.png",
+    gallery: [
+      "images/mektoub-front-noir.png",
+      "images/mektoub-back-noir.png",
+      "images/mektoub-front-blanc.png",
+      "images/mektoub-back-blanc.png"
+    ]
+  },
+  {
+    id: "algerie-pays-du-soleil",
+    name: "Tee-shirt Algérie Pays du Soleil",
+    category: "tshirts",
+    price: 2900,
+    oldPrice: 4200,
+    colors: ["Noir", "Blanc"],
+    sizes: ["S", "M", "L", "XL"],
+    tagline: "L'âme du Sahara",
+    description: "Porter l'âme de l'Algérie, la chaleur du Sahara et la fierté de notre identité dans chaque fil.\n\nUn design unique, une qualité exceptionnelle, une pièce qui raconte notre histoire.",
+    image: "images/soleil-front-noir.png",
+    hoverImage: "images/soleil-back-noir.png",
+    gallery: [
+      "images/soleil-front-noir.png",
+      "images/soleil-back-noir.png",
+      "images/soleil-front-blanc.png",
+      "images/soleil-back-blanc.png"
+    ]
+  },
+  {
+    id: "hayk",
+    name: "Tee-shirt Hayk",
+    category: "tshirts",
+    price: 2900,
+    oldPrice: 4200,
+    colors: ["Blanc", "Noir"],
+    sizes: ["S", "M", "L", "XL"],
+    tagline: "Héritage revisité",
+    description: "Un mot chargé d'histoire, symbole de pudeur, d'élégance et d'identité.\n\nLe hayk, plus qu'un vêtement, une présence, une manière d'être.\n\nIci, une interprétation moderne, simple, sans en faire trop.",
+    image: "images/hayk-front-blanc.png",
+    hoverImage: "images/hayk-back-blanc.png",
+    gallery: [
+      "images/hayk-front-blanc.png",
+      "images/hayk-back-blanc.png",
+      "images/hayk-front-noir.png",
+      "images/hayk-back-noir.png"
+    ]
+  },
+  {
+    id: "fiha-kheir",
+    name: "Tee-shirt Fiha Kheir",
+    category: "tshirts",
+    price: 2900,
+    oldPrice: 4200,
+    colors: ["Blanc", "Noir"],
+    sizes: ["S", "M", "L", "XL"],
+    tagline: "Patience & espoir",
+    description: "Une phrase qu'on dit souvent, parfois avec conviction, parfois juste pour avancer.\n\n« Fiha kheir », c'est accepter sans tout comprendre.\n\nUn mélange de patience, de recul, et d'espoir, même discret.",
+    image: "images/fiha-front-blanc.png",
+    hoverImage: "images/fiha-back-blanc.png",
+    gallery: [
+      "images/fiha-front-blanc.png",
+      "images/fiha-back-blanc.png",
+      "images/fiha-front-noir.png",
+      "images/fiha-back-noir.png"
+    ]
+  },
+  {
+    id: "nomade",
+    name: "Tee-shirt Nomade",
+    category: "tshirts",
+    price: 2900,
+    oldPrice: 4200,
+    colors: ["Blanc", "Noir"],
+    sizes: ["S", "M", "L", "XL"],
+    tagline: "Grand Sud algérien",
+    description: "L'esprit du désert rencontre l'art de la céramique.\n\nLe t-shirt Nomade met en scène l'emblématique homme bleu du Sahara, enveloppé dans son chèche traditionnel à la calligraphie dorée, se dévoilant à travers une faïence bleue déstructurée.\n\nUne pièce artistique et mystérieuse qui rend un hommage puissant à la culture du Grand Sud algérien.",
+    image: "images/nomade-front-blanc.png",
+    hoverImage: "images/nomade-back-blanc.png",
+    gallery: [
+      "images/nomade-front-blanc.png",
+      "images/nomade-back-blanc.png",
+      "images/nomade-front-noir.png",
+      "images/nomade-back-noir.png"
+    ]
+  },
+  {
+    id: "tapestry",
+    name: "Tee-shirt Tapestry",
+    category: "tshirts",
+    price: 2900,
+    oldPrice: 4200,
+    colors: ["Blanc", "Noir"],
+    sizes: ["S", "M", "L", "XL"],
+    tagline: "Patrimoine textile",
+    description: "Réinventer la tradition avec une touche contemporaine.\n\nCe t-shirt arbore un visuel minimaliste représentant trois tapis de prière stylisés aux couleurs vibrantes, rendant hommage à l'art textile et au patrimoine algérien.\n\nFabriqué en coton lourd de qualité supérieure pour une coupe nette et un confort quotidien.",
+    image: "images/tapestry-front-blanc.png",
+    hoverImage: "images/tapestry-back-blanc.png",
+    gallery: [
+      "images/tapestry-front-blanc.png",
+      "images/tapestry-back-blanc.png",
+      "images/tapestry-front-noir.png",
+      "images/tapestry-back-noir.png"
+    ]
+  },
+  {
+    id: "zellige",
+    name: "Tee-shirt Zellige",
+    category: "tshirts",
+    price: 2900,
+    oldPrice: 4200,
+    colors: ["Blanc", "Noir"],
+    sizes: ["S", "M", "L", "XL"],
+    tagline: "Héritage architectural",
+    description: "Quand l'artisanat traditionnel rencontre le streetwear contemporain.\n\nLe t-shirt Zellige met à l'honneur l'héritage architectural algérien à travers une arche mauresque majestueuse imprimée au dos, composée d'un assemblage de faïences bleues et jaunes et rehaussée d'une touche d'agrumes méditerranéens.\n\nUne pièce forte, graphique et empreinte de fraîcheur.",
+    image: "images/zellige-front-blanc.png",
+    hoverImage: "images/zellige-back-blanc.png",
+    gallery: [
+      "images/zellige-front-blanc.png",
+      "images/zellige-back-blanc.png",
+      "images/zellige-front-noir.png",
+      "images/zellige-back-noir.png"
+    ]
+  },
+  {
+    id: "trust-god",
+    name: "Tee-shirt Trust God",
+    category: "tshirts",
+    price: 2900,
+    oldPrice: 4200,
+    colors: ["Blanc", "Noir"],
+    sizes: ["S", "M", "L", "XL"],
+    tagline: "Confiance & lâcher prise",
+    description: "Faire ce qu'il faut, puis laisser le reste.\n\n« Trust God », un rappel simple de confiance, de patience et de lâcher prise.\n\nUn message discret, porté avec intention.",
+    image: "images/trust-god-front-blanc.png",
+    hoverImage: "images/trust-god-back-blanc.png",
+    gallery: [
+      "images/trust-god-front-blanc.png",
+      "images/trust-god-back-blanc.png",
+      "images/trust-god-front-noir.png",
+      "images/trust-god-back-noir.png"
+    ]
+  },
+  {
+    id: "sabr",
+    name: "Tee-shirt Patience Brings Power Sabr",
+    category: "tshirts",
+    price: 2900,
+    oldPrice: 4200,
+    colors: ["Blanc", "Noir"],
+    sizes: ["S", "M", "L", "XL"],
+    tagline: "La patience est une force",
+    description: "Une pièce pensée autour d'une idée simple : la patience n'est pas une faiblesse, c'est une force.\n\n« Patience brings power » s'associe à « Sabr », un mot chargé de sens, profondément ancré dans la culture.\n\nUn message discret, mais puissant. À porter sans en faire trop.",
+    image: "images/sabr-front-blanc.png",
+    hoverImage: "images/sabr-back-blanc.png",
+    gallery: [
+      "images/sabr-front-blanc.png",
+      "images/sabr-back-blanc.png",
+      "images/sabr-front-noir.png",
+      "images/sabr-back-noir.png"
+    ]
+  },
+  {
+    id: "tawakul",
+    name: "Tee-shirt Trust The Process Tawakul",
+    category: "tshirts",
+    price: 2900,
+    oldPrice: 4200,
+    colors: ["Blanc", "Noir"],
+    sizes: ["S", "M", "L", "XL"],
+    tagline: "Effort & foi",
+    description: "Avancer sans tout contrôler. Faire les choses, puis lâcher prise.\n\n« Trust the process » s'associe à « Tawakul », une notion ancrée dans la confiance et la patience.\n\nUn équilibre entre effort et foi. Un message simple, porté avec intention.",
+    image: "images/tawakul-front-blanc.png",
+    hoverImage: "images/tawakul-back-blanc.png",
+    gallery: [
+      "images/tawakul-front-blanc.png",
+      "images/tawakul-back-blanc.png",
+      "images/tawakul-front-noir.png",
+      "images/tawakul-back-noir.png"
+    ]
+  },
+  {
+    id: "pull-fiha-kheir",
+    name: "Pull Fiha Kheir",
+    category: "pulls",
+    price: 3900,
+    colors: ["Noir", "Blanc"],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    tagline: "Patience & espoir",
+    description: "Une phrase qu'on dit souvent, parfois avec conviction, parfois juste pour avancer.\n\n« Fiha kheir », c'est accepter sans tout comprendre.\n\nUn mélange de patience, de recul, et d'espoir, même discret.",
+    image: "images/pull-fiha-front-noir.png",
+    hoverImage: "images/pull-fiha-back-noir.png",
+    gallery: [
+      "images/pull-fiha-front-noir.png",
+      "images/pull-fiha-back-noir.png",
+      "images/pull-fiha-front-blanc.png",
+      "images/pull-fiha-back-blanc.png"
+    ]
+  },
+  {
+    id: "pull-mektoub",
+    name: "Pull Mektoub",
+    category: "pulls",
+    price: 3900,
+    colors: ["Noir", "Blanc"],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    tagline: "Ce qui est écrit",
+    description: "Un mot, une idée. « Mektoub », ce qui est écrit, ce qui arrive, ce qui devait être.\n\nEntre acceptation et confiance, un rappel discret que tout a son sens, même quand on ne le voit pas encore.",
+    image: "images/pull-mektoub-front-noir.png",
+    hoverImage: "images/pull-mektoub-back-noir.png",
+    gallery: [
+      "images/pull-mektoub-front-noir.png",
+      "images/pull-mektoub-back-noir.png",
+      "images/pull-mektoub-front-blanc.png",
+      "images/pull-mektoub-back-blanc.png"
+    ]
+  },
+  {
+    id: "pull-trust-god",
+    name: "Pull Trust God",
+    category: "pulls",
+    price: 3900,
+    colors: ["Noir", "Blanc"],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    tagline: "Confiance & lâcher prise",
+    description: "Faire ce qu'il faut, puis laisser le reste.\n\n« Trust God », un rappel simple de confiance, de patience et de lâcher prise.\n\nUn message discret, porté avec intention.",
+    image: "images/pull-trust-god-front-noir.png",
+    hoverImage: "images/pull-trust-god-back-noir.png",
+    gallery: [
+      "images/pull-trust-god-front-noir.png",
+      "images/pull-trust-god-back-noir.png",
+      "images/pull-trust-god-front-blanc.png",
+      "images/pull-trust-god-back-blanc.png"
+    ]
+  },
+  {
+    id: "pull-algerie-pays-du-soleil",
+    name: "Pull Algérie Pays du Soleil",
+    category: "pulls",
+    price: 3900,
+    colors: ["Noir", "Blanc"],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    tagline: "L'âme du Sahara",
+    description: "Porter l'âme de l'Algérie, la chaleur du Sahara et la fierté de notre identité dans chaque fil.\n\nUn design unique, une qualité exceptionnelle, une pièce qui raconte notre histoire.",
+    image: "images/pull-soleil-front-noir.png",
+    hoverImage: "images/pull-soleil-back-noir.png",
+    gallery: [
+      "images/pull-soleil-front-noir.png",
+      "images/pull-soleil-back-noir.png",
+      "images/pull-soleil-front-blanc.png",
+      "images/pull-soleil-back-blanc.png"
+    ]
+  },
+  {
+    id: "pull-hayk",
+    name: "Pull Hayk",
+    category: "pulls",
+    price: 3900,
+    colors: ["Noir", "Blanc"],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    tagline: "Héritage revisité",
+    description: "Un mot chargé d'histoire, symbole de pudeur, d'élégance et d'identité.\n\nLe hayk, plus qu'un vêtement, une présence, une manière d'être.\n\nIci, une interprétation moderne, simple, sans en faire trop.",
+    image: "images/pull-hayk-front-noir.png",
+    hoverImage: "images/pull-hayk-back-noir.png",
+    gallery: [
+      "images/pull-hayk-front-noir.png",
+      "images/pull-hayk-back-noir.png",
+      "images/pull-hayk-front-blanc.png",
+      "images/pull-hayk-back-blanc.png"
+    ]
+  },
+  {
+    id: "pull-sabr",
+    name: "Pull Patience Brings Power Sabr",
+    category: "pulls",
+    price: 3900,
+    colors: ["Noir", "Blanc"],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    tagline: "La patience est une force",
+    description: "Une pièce pensée autour d'une idée simple : la patience n'est pas une faiblesse, c'est une force.\n\n« Patience brings power » s'associe à « Sabr », un mot chargé de sens, profondément ancré dans la culture.\n\nUn message discret, mais puissant. À porter sans en faire trop.",
+    image: "images/pull-sabr-front-noir.png",
+    hoverImage: "images/pull-sabr-back-noir.png",
+    gallery: [
+      "images/pull-sabr-front-noir.png",
+      "images/pull-sabr-back-noir.png",
+      "images/pull-sabr-front-blanc.png",
+      "images/pull-sabr-back-blanc.png"
+    ]
+  },
+  {
+    id: "pull-no-risk-no-risq",
+    name: "Pull No Risk No Risq",
+    category: "pulls",
+    price: 3900,
+    colors: ["Noir", "Blanc"],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    tagline: "Message direct",
+    description: "Prendre des risques, avancer, tenter. Parce que rien n'arrive sans mouvement.\n\n« No risk, no risq » joue sur deux idées : l'action et ce qui est écrit.\n\nUn message simple, direct, entre ambition et réalité.",
+    image: "images/pull-norisk-front-noir.png",
+    hoverImage: "images/pull-norisk-back-noir.png",
+    gallery: [
+      "images/pull-norisk-front-noir.png",
+      "images/pull-norisk-back-noir.png",
+      "images/pull-norisk-front-blanc.png",
+      "images/pull-norisk-back-blanc.png"
+    ]
+  },
+  {
+    id: "pull-tawakul",
+    name: "Pull Trust The Process Tawakul",
+    category: "pulls",
+    price: 3900,
+    colors: ["Noir", "Blanc"],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    tagline: "Effort & foi",
+    description: "Avancer sans tout contrôler. Faire les choses, puis lâcher prise.\n\n« Trust the process » s'associe à « Tawakul », une notion ancrée dans la confiance et la patience.\n\nUn équilibre entre effort et foi. Un message simple, porté avec intention.",
+    image: "images/pull-tawakul-front-noir.png",
+    hoverImage: "images/pull-tawakul-back-noir.png",
+    gallery: [
+      "images/pull-tawakul-front-noir.png",
+      "images/pull-tawakul-back-noir.png",
+      "images/pull-tawakul-front-blanc.png",
+      "images/pull-tawakul-back-blanc.png"
+    ]
+  },
+  {
+    id: "pull-zellige",
+    name: "Pull Zellige",
+    category: "pulls",
+    price: 3900,
+    colors: ["Noir", "Blanc"],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    tagline: "Héritage architectural",
+    description: "Quand l'artisanat traditionnel rencontre le streetwear contemporain.\n\nLe pull Zellige met à l'honneur l'héritage architectural algérien à travers une arche mauresque majestueuse imprimée au dos, composée d'un assemblage de faïences bleues et jaunes et rehaussée d'une touche d'agrumes méditerranéens.\n\nUne pièce forte, graphique et empreinte de fraîcheur.",
+    image: "images/pull-zellige-front-noir.png",
+    hoverImage: "images/pull-zellige-back-noir.png",
+    gallery: [
+      "images/pull-zellige-front-noir.png",
+      "images/pull-zellige-back-noir.png",
+      "images/pull-zellige-front-blanc.png",
+      "images/pull-zellige-back-blanc.png"
+    ]
+  },
+  {
+    id: "pull-nomade",
+    name: "Pull Nomade",
+    category: "pulls",
+    price: 3900,
+    colors: ["Noir", "Blanc"],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    tagline: "Grand Sud algérien",
+    description: "L'esprit du désert rencontre l'art de la céramique.\n\nLe pull Nomade met en scène l'emblématique homme bleu du Sahara, enveloppé dans son chèche traditionnel à la calligraphie dorée, se dévoilant à travers une faïence bleue déstructurée.\n\nUne pièce artistique et mystérieuse qui rend un hommage puissant à la culture du Grand Sud algérien.",
+    image: "images/pull-nomade-front-noir.png",
+    hoverImage: "images/pull-nomade-back-noir.png",
+    gallery: [
+      "images/pull-nomade-front-noir.png",
+      "images/pull-nomade-back-noir.png",
+      "images/pull-nomade-front-blanc.png",
+      "images/pull-nomade-back-blanc.png"
+    ]
+  },
+  {
+    id: "pull-tapestry",
+    name: "Pull Tapestry",
+    category: "pulls",
+    price: 3900,
+    colors: ["Noir", "Blanc"],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    tagline: "Patrimoine textile",
+    description: "Réinventer la tradition avec une touche contemporaine.\n\nCe pull arbore un visuel minimaliste représentant trois tapis de prière stylisés aux couleurs vibrantes, rendant hommage à l'art textile et au patrimoine algérien.\n\nFabriqué en coton lourd de qualité supérieure pour une coupe nette et un confort quotidien.",
+    image: "images/pull-tapestry-front-noir.png",
+    hoverImage: "images/pull-tapestry-back-noir.png",
+    gallery: [
+      "images/pull-tapestry-front-noir.png",
+      "images/pull-tapestry-back-noir.png",
+      "images/pull-tapestry-front-blanc.png",
+      "images/pull-tapestry-back-blanc.png"
+    ]
+  }
+];
+
+function getProduct(id){
+  return PRODUCTS.find(p => p.id === id);
+}
+
+function formatDA(n){
+  if (n == null) return "";
+  return "DA " + n.toLocaleString("fr-FR") + ".00";
+}
+
+</script>
+<script>
+/* ==========================================================================
+   Panier — stocké dans le navigateur du client (localStorage).
+   La commande est envoyée directement par e-mail via /api/send-order (Resend)
+   avec paiement à la livraison.
+   ========================================================================== */
+
+const WHATSAPP_NUMBER = "213799382334";
+
+const CART_KEY = "maisondz_cart";
+
+function readCart(){
+  try{
+    return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+  }catch(e){ return []; }
+}
+function writeCart(items){
+  localStorage.setItem(CART_KEY, JSON.stringify(items));
+  updateCartCount();
+}
+
+function addToCart(productId, size, color, qty){
+  const items = readCart();
+  const key = productId + "|" + size + "|" + color;
+  const existing = items.find(i => i.key === key);
+  if(existing){
+    existing.qty += qty;
+  }else{
+    items.push({ key, productId, size, color, qty });
+  }
+  writeCart(items);
+  renderCartDrawer();
+  openCartDrawer();
+}
+
+function setQty(key, qty){
+  let items = readCart();
+  if(qty <= 0){
+    items = items.filter(i => i.key !== key);
+  }else{
+    const line = items.find(i => i.key === key);
+    if(line) line.qty = qty;
+  }
+  writeCart(items);
+  renderCartDrawer();
+  renderCartPage();
+}
+
+function removeLine(key){ setQty(key, 0); }
+
+function cartTotal(){
+  const items = readCart();
+  return items.reduce((sum, i) => {
+    const p = getProduct(i.productId);
+    return sum + (p ? p.price * i.qty : 0);
+  }, 0);
+}
+function cartCount(){
+  return readCart().reduce((sum, i) => sum + i.qty, 0);
+}
+
+function updateCartCount(){
+  document.querySelectorAll(".cart-count").forEach(el => {
+    const n = cartCount();
+    el.textContent = n;
+    el.style.display = n > 0 ? "flex" : "none";
+  });
+}
+
+/* ---------- Drawer ---------- */
+function openCartDrawer(){
+  document.getElementById("cartOverlay")?.classList.add("open");
+  document.getElementById("cartDrawer")?.classList.add("open");
+}
+function closeCartDrawer(){
+  document.getElementById("cartOverlay")?.classList.remove("open");
+  document.getElementById("cartDrawer")?.classList.remove("open");
+}
+
+function renderCartDrawer(){
+  const wrap = document.getElementById("cartDrawerItems");
+  const foot = document.getElementById("cartDrawerFoot");
+  if(!wrap) return;
+  const items = readCart();
+
+  if(items.length === 0){
+    wrap.innerHTML = '<div class="cart-empty">Ton panier est vide pour le moment.<br><br><a class="btn btn--ghost" href="catalogue.html">Voir le catalogue</a></div>';
+    if(foot) foot.style.display = "none";
+    return;
+  }
+  if(foot) foot.style.display = "block";
+
+  wrap.innerHTML = items.map(i => {
+    const p = getProduct(i.productId);
+    if(!p) return "";
+    return `
+      <div class="cart-line">
+        <img src="${p.image}" alt="${p.name}">
+        <div class="cart-line__info">
+          <h4>${p.name}</h4>
+          <div class="cart-line__meta">${i.color} · ${i.size}</div>
+          <div class="qty-stepper">
+            <button onclick="setQty('${i.key}', ${i.qty - 1})" aria-label="Diminuer la quantité">−</button>
+            <span>${i.qty}</span>
+            <button onclick="setQty('${i.key}', ${i.qty + 1})" aria-label="Augmenter la quantité">+</button>
+          </div>
+          <div style="margin-top:8px;font-weight:700;font-size:0.9rem;">${formatDA(p.price * i.qty)}</div>
+          <button class="cart-line__remove" onclick="removeLine('${i.key}')">Retirer</button>
+        </div>
+      </div>`;
+  }).join("");
+
+  const subtotalEl = document.getElementById("cartDrawerSubtotal");
+  if(subtotalEl) subtotalEl.textContent = formatDA(cartTotal());
+}
+
+/* ---------- Cart page (panier.html) ---------- */
+function renderCartPage(){
+  const wrap = document.getElementById("cartPageItems");
+  if(!wrap) return;
+  const items = readCart();
+
+  if(items.length === 0){
+    wrap.innerHTML = '<div class="cart-empty">Ton panier est vide.<br><br><a class="btn btn--carmin" href="catalogue.html">Découvrir le catalogue →</a></div>';
+    document.getElementById("cartSummary")?.style.setProperty("display","none");
+    return;
+  }
+  document.getElementById("cartSummary")?.style.setProperty("display","block");
+
+  wrap.innerHTML = items.map(i => {
+    const p = getProduct(i.productId);
+    if(!p) return "";
+    return `
+      <div class="cart-line">
+        <img src="${p.image}" alt="${p.name}">
+        <div class="cart-line__info">
+          <h4>${p.name}</h4>
+          <div class="cart-line__meta">${i.color} · Taille ${i.size}</div>
+          <div class="qty-stepper">
+            <button onclick="setQty('${i.key}', ${i.qty - 1})" aria-label="Diminuer la quantité">−</button>
+            <span>${i.qty}</span>
+            <button onclick="setQty('${i.key}', ${i.qty + 1})" aria-label="Augmenter la quantité">+</button>
+          </div>
+          <div style="margin-top:8px;font-weight:700;">${formatDA(p.price * i.qty)}</div>
+          <button class="cart-line__remove" onclick="removeLine('${i.key}')">Retirer du panier</button>
+        </div>
+      </div>`;
+  }).join("");
+
+  const totalEl = document.getElementById("cartPageTotal");
+  if(totalEl) totalEl.textContent = formatDA(cartTotal());
+  updateDeliverySummary();
+}
+
+/* ---------- Sélecteurs Wilaya / Commune (voir js/wilayas.js) ---------- */
+let selectedDeliveryMode = null; // "domicile" ou "stopdesk"
+
+function initWilayaCommuneSelects(){
+  const wilayaSelect = document.getElementById("ckWilaya");
+  const communeSelect = document.getElementById("ckCommune");
+  if(!wilayaSelect || !communeSelect || typeof WILAYAS === "undefined") return;
+
+  WILAYAS.forEach(w => {
+    const opt = document.createElement("option");
+    opt.value = w.name;
+    opt.dataset.code = w.code;
+    opt.textContent = `${w.code} — ${w.name}`;
+    wilayaSelect.appendChild(opt);
+  });
+
+  wilayaSelect.addEventListener("change", () => {
+    const wilaya = WILAYAS.find(w => w.name === wilayaSelect.value);
+    communeSelect.innerHTML = "";
+    if(!wilaya){
+      communeSelect.disabled = true;
+      const placeholder = document.createElement("option");
+      placeholder.value = ""; placeholder.disabled = true; placeholder.selected = true;
+      placeholder.textContent = "Choisir d'abord la wilaya";
+      communeSelect.appendChild(placeholder);
+    }else{
+      communeSelect.disabled = false;
+      const placeholder = document.createElement("option");
+      placeholder.value = ""; placeholder.disabled = true; placeholder.selected = true;
+      placeholder.textContent = "Choisir une commune";
+      communeSelect.appendChild(placeholder);
+      wilaya.communes.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = c;
+        communeSelect.appendChild(opt);
+      });
+    }
+    selectedDeliveryMode = null;
+    updateDeliveryOptions();
+  });
+}
+
+function getSelectedWilayaCode(){
+  const wilayaSelect = document.getElementById("ckWilaya");
+  if(!wilayaSelect || !wilayaSelect.selectedOptions.length) return null;
+  return wilayaSelect.selectedOptions[0].dataset.code || null;
+}
+
+function getDeliveryRate(){
+  const code = getSelectedWilayaCode();
+  if(!code) return null;
+  return typeof DELIVERY_RATES !== "undefined" ? (DELIVERY_RATES[code] || null) : null;
+}
+
+// Affiche les tarifs domicile / stop desk dès qu'une wilaya est choisie
+function updateDeliveryOptions(){
+  const field = document.getElementById("deliveryModeField");
+  const unavailable = document.getElementById("deliveryUnavailable");
+  if(!field) return;
+
+  const rate = getDeliveryRate();
+
+  if(!getSelectedWilayaCode()){
+    field.style.display = "none";
+    updateDeliverySummary();
+    return;
+  }
+
+  field.style.display = "block";
+
+  if(!rate){
+    unavailable.style.display = "block";
+    document.getElementById("modeDomicile").style.display = "none";
+    document.getElementById("modeStopdesk").style.display = "none";
+    selectedDeliveryMode = null;
+    updateDeliverySummary();
+    return;
+  }
+
+  unavailable.style.display = "none";
+  document.getElementById("modeDomicile").style.display = "inline-flex";
+  document.getElementById("modeStopdesk").style.display = "inline-flex";
+  document.getElementById("priceDomicile").textContent = formatDA(rate.domicile);
+  document.getElementById("priceStopdesk").textContent = formatDA(rate.stopdesk);
+
+  document.getElementById("modeDomicile").classList.toggle("active", selectedDeliveryMode === "domicile");
+  document.getElementById("modeStopdesk").classList.toggle("active", selectedDeliveryMode === "stopdesk");
+
+  updateDeliverySummary();
+}
+
+function selectDeliveryMode(mode){
+  selectedDeliveryMode = mode;
+  document.getElementById("modeDomicile").classList.toggle("active", mode === "domicile");
+  document.getElementById("modeStopdesk").classList.toggle("active", mode === "stopdesk");
+  updateDeliverySummary();
+}
+
+function getDeliveryFee(){
+  const rate = getDeliveryRate();
+  if(!rate || !selectedDeliveryMode) return null;
+  return selectedDeliveryMode === "domicile" ? rate.domicile : rate.stopdesk;
+}
+
+// Met à jour la ligne "Livraison" et le "Total" du récapitulatif
+function updateDeliverySummary(){
+  const feeDisplay = document.getElementById("deliveryFeeDisplay");
+  const grandTotalDisplay = document.getElementById("cartPageGrandTotal");
+  if(!feeDisplay || !grandTotalDisplay) return;
+
+  const subtotal = cartTotal();
+  const fee = getDeliveryFee();
+
+  if(fee === null){
+    feeDisplay.textContent = getSelectedWilayaCode() ? "Choisis le mode de livraison" : "Choisis ta wilaya";
+    grandTotalDisplay.textContent = formatDA(subtotal);
+  }else{
+    feeDisplay.textContent = formatDA(fee);
+    grandTotalDisplay.textContent = formatDA(subtotal + fee);
+  }
+}
+
+function buildOrderPayload(){
+  const items = readCart();
+  const form = document.getElementById("checkoutForm");
+  const deliveryFee = getDeliveryFee();
+  const subtotal = cartTotal();
+
+  const orderItems = items.map(i => {
+    const p = getProduct(i.productId);
+    return p ? {
+      name: p.name,
+      color: i.color,
+      size: i.size,
+      qty: i.qty,
+      lineTotal: p.price * i.qty
+    } : null;
+  }).filter(Boolean);
+
+  return {
+    items: orderItems,
+    subtotal,
+    deliveryMode: selectedDeliveryMode === "domicile" ? "Domicile" : (selectedDeliveryMode === "stopdesk" ? "Stop Desk" : null),
+    deliveryFee,
+    total: subtotal + (deliveryFee || 0),
+    nom: form.querySelector("#ckNom")?.value.trim(),
+    tel: form.querySelector("#ckTel")?.value.trim(),
+    wilaya: form.querySelector("#ckWilaya")?.value.trim(),
+    commune: form.querySelector("#ckCommune")?.value.trim(),
+    adresse: form.querySelector("#ckAdresse")?.value.trim()
+  };
+}
+
+async function submitOrder(e){
+  e.preventDefault();
+  const form = document.getElementById("checkoutForm");
+  if(form && !form.reportValidity()) return;
+  if(cartCount() === 0){
+    alert("Ton panier est vide. Ajoute un article avant de commander.");
+    return;
+  }
+  if(!getSelectedWilayaCode()){
+    alert("Choisis ta wilaya avant de confirmer.");
+    return;
+  }
+  if(!getDeliveryRate()){
+    alert("La livraison n'est pas disponible pour cette wilaya. Contacte-nous directement.");
+    return;
+  }
+  if(!selectedDeliveryMode){
+    alert("Choisis un mode de livraison (Domicile ou Stop Desk) avant de confirmer.");
+    return;
+  }
+
+  const submitBtn = form.querySelector("button[type=submit]");
+  const originalLabel = submitBtn.textContent;
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Envoi de la commande...";
+
+  try{
+    const payload = buildOrderPayload();
+    const res = await fetch("/api/send-order", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+
+    if(!res.ok){
+      throw new Error("Échec de l'envoi");
+    }
+
+    // Succès : on vide le panier et on affiche la confirmation
+    writeCart([]);
+    renderCartPage();
+    const wrap = document.querySelector(".cart-page");
+    if(wrap){
+      wrap.innerHTML = `
+        <div style="grid-column:1/-1;text-align:center;padding:70px 20px;">
+          <h2 style="margin-bottom:14px;">Commande reçue ✅</h2>
+          <p style="color:var(--pierre);max-width:46ch;margin:0 auto 26px;">
+            Merci ${payload.nom} ! Ta commande a bien été transmise à Maison DZ.
+            Livraison ${payload.deliveryMode} — Total : ${formatDA(payload.total)}.
+            On te contacte au ${payload.tel} pour confirmer.
+            Paiement à la livraison (Cash).
+          </p>
+          <a href="catalogue.html" class="btn btn--carmin">Continuer les achats</a>
+        </div>`;
+    }
+  }catch(err){
+    alert("Un souci est survenu pendant l'envoi de ta commande. Réessaie, ou contacte-nous directement sur Instagram.");
+    submitBtn.disabled = false;
+    submitBtn.textContent = originalLabel;
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  updateCartCount();
+  renderCartDrawer();
+  renderCartPage();
+  initWilayaCommuneSelects();
+
+  document.getElementById("cartOverlay")?.addEventListener("click", closeCartDrawer);
+  document.getElementById("cartDrawerClose")?.addEventListener("click", closeCartDrawer);
+  document.querySelectorAll("[data-open-cart]").forEach(btn => {
+    btn.addEventListener("click", (e) => { e.preventDefault(); renderCartDrawer(); openCartDrawer(); });
+  });
+  document.getElementById("checkoutForm")?.addEventListener("submit", submitOrder);
+});
+
+</script>
+<script>
+/* ==========================================================================
+   Comportements communs à toutes les pages : menu mobile, accordéon FAQ,
+   rendu des grilles produits, newsletter (mailto), année du footer.
+   ========================================================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  /* ---- Menu mobile ---- */
+  const toggle = document.querySelector(".menu-toggle");
+  const nav = document.querySelector(".main-nav");
+  if(toggle && nav){
+    toggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("nav-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+
+  /* ---- Accordéon FAQ ---- */
+  document.querySelectorAll(".faq-item .faq-q").forEach(btn => {
+    btn.addEventListener("click", () => {
+      btn.closest(".faq-item").classList.toggle("open");
+    });
+  });
+
+  /* ---- Année footer ---- */
+  document.querySelectorAll(".js-year").forEach(el => {
+    el.textContent = new Date().getFullYear();
+  });
+
+  /* ---- Newsletter (mailto simple, à remplacer par un vrai service si besoin) ---- */
+  document.querySelectorAll(".newsletter-form").forEach(form => {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = form.querySelector("input[type=email]").value.trim();
+      if(!email) return;
+      window.location.href = `mailto:maisondz.alger@gmail.com?subject=${encodeURIComponent("Inscription newsletter")}&body=${encodeURIComponent(email)}`;
+    });
+  });
+});
+
+/* ---------- Rendu d'une grille de produits ---------- */
+function renderProductGrid(containerId, productList){
+  const el = document.getElementById(containerId);
+  if(!el) return;
+  if(!productList || productList.length === 0){
+    el.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--pierre);padding:48px 16px;">Aucun article disponible dans cette catégorie pour le moment.</p>';
+    return;
+  }
+  el.innerHTML = productList.map(p => `
+    <article class="product-card">
+      <a href="produit.html?id=${p.id}" class="product-card__media">
+        ${p.oldPrice ? '<span class="product-card__tag">Promo</span>' : ''}
+        <img src="${p.image}" alt="${p.name}">
+        <img src="${p.hoverImage}" alt="" class="hover-img">
+      </a>
+      <div class="product-card__body">
+        <h3><a href="produit.html?id=${p.id}">${p.name}</a></h3>
+        <div class="price-row">
+          <span class="price">${formatDA(p.price)}</span>
+          ${p.oldPrice ? `<span class="price--old">${formatDA(p.oldPrice)}</span>` : ''}
+        </div>
+        <a class="btn btn--ghost btn--block" href="produit.html?id=${p.id}">Choisir</a>
+      </div>
+    </article>
+  `).join("");
+}
+
+</script>
 </body>
 </html>
