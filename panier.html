@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Panier — Maison DZ</title>
-<link rel="icon" href="https://maisondz.net/cdn/shop/files/logo.png?v=1776026106">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23141311%22/><text x=%2250%22 y=%2268%22 font-size=%2260%22 font-family=%22Arial Black,sans-serif%22 fill=%22%23C81E3A%22 text-anchor=%22middle%22>M</text></svg>">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<div class="promo-bar">Tous nos articles à <s>4200 DA</s> passent à <strong>3900 DA</strong> — profitez-en !</div>
+<div class="promo-bar">Livraison dans les <strong>58 wilayas</strong> — Paiement à la livraison</div>
 
 <header class="site-header">
   <div class="container">
@@ -48,8 +48,8 @@
     <div class="summary-box" id="cartSummary">
       <h3>Récapitulatif</h3>
       <div class="summary-row"><span>Sous-total</span><span id="cartPageTotal">DA 0.00</span></div>
-      <div class="summary-row"><span>Livraison</span><span id="cartShippingCost">Choisissez une wilaya</span></div>
-      <div class="summary-row total"><span>Total estimé</span><span id="cartPageTotal2">DA 0.00</span></div>
+      <div class="summary-row"><span>Livraison</span><span id="deliveryFeeDisplay">Choisis ta wilaya</span></div>
+      <div class="summary-row total"><span>Total</span><span id="cartPageGrandTotal">DA 0.00</span></div>
 
       <form id="checkoutForm" style="margin-top:22px;">
         <div class="field">
@@ -70,24 +70,24 @@
           <div class="field">
             <label for="ckCommune">Commune</label>
             <select id="ckCommune" required disabled>
-              <option value="" disabled selected>Choisir une commune</option>
+              <option value="" disabled selected>Choisir d'abord la wilaya</option>
             </select>
           </div>
         </div>
-        <div class="field">
-          <label for="ckLivraisonType">Type de livraison</label>
-          <select id="ckLivraisonType">
-            <option value="domicile">Livraison à domicile</option>
-            <option value="stopdesk">Retrait en Stop Desk (moins cher)</option>
-          </select>
+        <div class="field" id="deliveryModeField" style="display:none;">
+          <label>Mode de livraison</label>
+          <div class="swatches">
+            <button type="button" class="swatch" id="modeDomicile" onclick="selectDeliveryMode('domicile')">Domicile — <span id="priceDomicile">—</span></button>
+            <button type="button" class="swatch" id="modeStopdesk" onclick="selectDeliveryMode('stopdesk')">Stop Desk — <span id="priceStopdesk">—</span></button>
+          </div>
+          <p id="deliveryUnavailable" style="display:none;color:var(--carmin);font-size:0.82rem;margin-top:10px;">Livraison non disponible pour cette wilaya, contacte-nous directement.</p>
         </div>
         <div class="field">
           <label for="ckAdresse">Adresse complète</label>
           <textarea id="ckAdresse" required></textarea>
         </div>
-        <input type="hidden" id="ckLivraisonPrix" value="">
-        <button type="submit" class="btn btn--carmin btn--block" id="checkoutSubmitBtn" disabled>Confirmer ma commande</button>
-        <p id="ckLivraisonHint" style="font-size:0.78rem;color:var(--pierre);margin-top:12px;">Sélectionnez votre wilaya pour voir le tarif de livraison.</p>
+        <button type="submit" class="btn btn--carmin btn--block">Confirmer ma commande</button>
+        <p style="font-size:0.78rem;color:var(--pierre);margin-top:12px;">Paiement à la livraison. Ta commande est envoyée directement à Maison DZ — on te contacte pour confirmer.</p>
       </form>
     </div>
   </div>
@@ -122,7 +122,8 @@
       </div>
       <div>
         <h5>Nous écrire</h5>
-        <p>contact@maisondz.net</p>
+        <p><a href="mailto:maisondz.alger@gmail.com">maisondz.alger@gmail.com</a></p>
+        <p><a href="https://wa.me/213799382334" target="_blank" rel="noopener">WhatsApp : +213 7 99 38 23 34</a></p>
         <p>Livraison dans les 58 wilayas</p>
         <p>Paiement à la livraison</p>
       </div>
@@ -147,125 +148,10 @@
   </div>
 </aside>
 
-<script src="js/products.js"></script>
 <script src="js/wilayas.js"></script>
+<script src="js/products.js"></script>
 <script src="js/cart.js"></script>
 <script src="js/main.js"></script>
-<script>
-(function(){
-  const wilayaSelect   = document.getElementById("ckWilaya");
-  const communeSelect  = document.getElementById("ckCommune");
-  const typeSelect     = document.getElementById("ckLivraisonType");
-  const shippingEl     = document.getElementById("cartShippingCost");
-  const subtotalEl     = document.getElementById("cartPageTotal");
-  const totalEl        = document.getElementById("cartPageTotal2");
-  const hiddenPrixEl   = document.getElementById("ckLivraisonPrix");
-  const submitBtn      = document.getElementById("checkoutSubmitBtn");
-  const hintEl         = document.getElementById("ckLivraisonHint");
 
-  let currentShipping = null;
-
-  function fmt(n){
-    return (typeof formatDA === "function") ? formatDA(n) : `DA ${n.toFixed(2)}`;
-  }
-
-  function parseSubtotal(){
-    const raw = (subtotalEl.textContent || "").replace(/[^\d.,]/g, "").replace(",", ".");
-    const val = parseFloat(raw);
-    return isNaN(val) ? 0 : val;
-  }
-
-  function populateWilayas(){
-    if (typeof WILAYAS === "undefined") {
-      hintEl.textContent = "Erreur : js/wilayas.js n'est pas chargé.";
-      return;
-    }
-    WILAYAS.forEach(w => {
-      const opt = document.createElement("option");
-      opt.value = w.name;
-      opt.dataset.code = w.code;
-      opt.textContent = `${parseInt(w.code, 10)} — ${w.name}`;
-      wilayaSelect.appendChild(opt);
-    });
-  }
-
-  function populateCommunes(code){
-    communeSelect.innerHTML = '<option value="" disabled selected>Choisir une commune</option>';
-    const wilaya = WILAYAS.find(w => w.code === code);
-    if (!wilaya) { communeSelect.disabled = true; return; }
-    wilaya.communes.forEach(c => {
-      const opt = document.createElement("option");
-      opt.value = c;
-      opt.textContent = c;
-      communeSelect.appendChild(opt);
-    });
-    communeSelect.disabled = false;
-  }
-
-  function updateTotal(){
-    const subtotal = parseSubtotal();
-    const total = subtotal + (currentShipping || 0);
-    totalEl.textContent = fmt(total);
-  }
-
-  function toggleSubmit(){
-    submitBtn.disabled = (currentShipping === null);
-  }
-
-  function updateShipping(){
-    const selected = wilayaSelect.selectedOptions[0];
-    const code = selected && selected.dataset.code;
-
-    if (!code) {
-      shippingEl.textContent = "Choisissez une wilaya";
-      hintEl.textContent = "Sélectionnez votre wilaya pour voir le tarif de livraison.";
-      currentShipping = null;
-      hiddenPrixEl.value = "";
-      updateTotal();
-      toggleSubmit();
-      return;
-    }
-
-    const rates = (typeof DELIVERY_RATES !== "undefined") ? DELIVERY_RATES[code] : null;
-
-    if (!rates) {
-      shippingEl.textContent = "Non desservi pour le moment";
-      hintEl.textContent = "Cette wilaya n'est pas encore desservie — contactez-nous directement.";
-      currentShipping = null;
-      hiddenPrixEl.value = "";
-      updateTotal();
-      toggleSubmit();
-      return;
-    }
-
-    const mode = typeSelect.value; // "domicile" ou "stopdesk"
-    const price = rates[mode];
-    currentShipping = price;
-    hiddenPrixEl.value = price;
-    shippingEl.textContent = fmt(price);
-    hintEl.textContent = mode === "stopdesk"
-      ? "Retrait en point Stop Desk — tarif réduit."
-      : "Livraison à domicile.";
-    updateTotal();
-    toggleSubmit();
-  }
-
-  wilayaSelect.addEventListener("change", () => {
-    const code = wilayaSelect.selectedOptions[0] && wilayaSelect.selectedOptions[0].dataset.code;
-    populateCommunes(code);
-    updateShipping();
-  });
-
-  typeSelect.addEventListener("change", updateShipping);
-
-  // Recalcule le total dès que cart.js met à jour le sous-total (ajout/suppression d'article)
-  const subtotalObserver = new MutationObserver(updateTotal);
-  subtotalObserver.observe(subtotalEl, { childList: true, characterData: true, subtree: true });
-
-  populateWilayas();
-  updateTotal();
-  toggleSubmit();
-})();
-</script>
 </body>
 </html>
