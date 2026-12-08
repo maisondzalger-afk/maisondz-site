@@ -175,6 +175,8 @@ h1,h2,h3,h4{
 .btn--ghost:hover{ background:var(--noir); color:var(--creme); }
 .btn--carmin{ background:var(--carmin); border-color:var(--carmin); color:#fff; }
 .btn--carmin:hover{ background:var(--carmin-dark); border-color:var(--carmin-dark); }
+.btn--whatsapp{ background:#1F7A4C; border-color:#1F7A4C; color:#fff; }
+.btn--whatsapp:hover{ background:#18613C; border-color:#18613C; }
 .btn--on-dark{ border-color:var(--creme); background:transparent; color:var(--creme); }
 .btn--on-dark:hover{ background:var(--creme); color:var(--noir); }
 .btn--block{ width:100%; }
@@ -1512,7 +1514,7 @@ function writeCart(items){
   updateCartCount();
 }
 
-function addToCart(productId, size, color, qty){
+function addToCart(productId, size, color, qty, silent){
   const items = readCart();
   const key = productId + "|" + size + "|" + color;
   const existing = items.find(i => i.key === key);
@@ -1523,7 +1525,9 @@ function addToCart(productId, size, color, qty){
   }
   writeCart(items);
   renderCartDrawer();
-  openCartDrawer();
+  if(!silent){
+    openCartDrawer();
+  }
 }
 
 function setQty(key, qty){

@@ -174,6 +174,8 @@ h1,h2,h3,h4{
 .btn--ghost:hover{ background:var(--noir); color:var(--creme); }
 .btn--carmin{ background:var(--carmin); border-color:var(--carmin); color:#fff; }
 .btn--carmin:hover{ background:var(--carmin-dark); border-color:var(--carmin-dark); }
+.btn--whatsapp{ background:#1F7A4C; border-color:#1F7A4C; color:#fff; }
+.btn--whatsapp:hover{ background:#18613C; border-color:#18613C; }
 .btn--on-dark{ border-color:var(--creme); background:transparent; color:var(--creme); }
 .btn--on-dark:hover{ background:var(--creme); color:var(--noir); }
 .btn--block{ width:100%; }
@@ -1308,7 +1310,7 @@ function writeCart(items){
   updateCartCount();
 }
 
-function addToCart(productId, size, color, qty){
+function addToCart(productId, size, color, qty, silent){
   const items = readCart();
   const key = productId + "|" + size + "|" + color;
   const existing = items.find(i => i.key === key);
@@ -1319,7 +1321,9 @@ function addToCart(productId, size, color, qty){
   }
   writeCart(items);
   renderCartDrawer();
-  openCartDrawer();
+  if(!silent){
+    openCartDrawer();
+  }
 }
 
 function setQty(key, qty){
@@ -1961,7 +1965,7 @@ function renderProductGrid(containerId, productList){
           </div>
         </div>
 
-        <div class="pdp-qty-row">
+        <div class="pdp-qty-row" style="margin-bottom:10px;">
           <div class="qty-stepper">
             <button onclick="changeQty(-1)">−</button>
             <span id="pdpQty">1</span>
@@ -1969,6 +1973,7 @@ function renderProductGrid(containerId, productList){
           </div>
           <button class="btn btn--carmin" style="flex:1" onclick="handleAddToCart()">Ajouter au panier</button>
         </div>
+        <button type="button" class="btn btn--block" onclick="handleBuyNow()">Commander maintenant</button>
 
         <ul class="pdp-trust">
           <li>🚚 Livraison dans toutes les wilayas — 2 à 5 jours ouvrables</li>
@@ -2005,6 +2010,11 @@ function renderProductGrid(containerId, productList){
     if(!selectedSize){ alert("Choisis une taille avant d'ajouter au panier."); return; }
     addToCart(product.id, selectedSize, selectedColor, qty);
     qty = 1;
+  }
+  function handleBuyNow(){
+    if(!selectedSize){ alert("Choisis une taille avant de commander."); return; }
+    addToCart(product.id, selectedSize, selectedColor, qty, true);
+    window.location.href = "panier.html";
   }
 
   /* ---- Guide des tailles ---- */
