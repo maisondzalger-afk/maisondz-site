@@ -642,6 +642,113 @@ h1,h2,h3,h4{
 .qty-stepper span{ min-width:24px; text-align:center; font-size:0.85rem; }
 .cart-line__remove{ background:none; border:none; color:var(--carmin); font-size:0.76rem; text-decoration:underline; margin-top:8px; }
 .cart-empty{ text-align:center; padding:60px 10px; color:var(--pierre); }
+.promo-modal-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(20,19,17,0.62);
+  backdrop-filter:blur(4px);
+  z-index:90;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+.promo-modal-overlay.open{
+  display:flex;
+}
+.promo-modal{
+  background:var(--creme);
+  color:var(--noir);
+  width:min(440px, 100%);
+  border-radius:4px;
+  padding:32px 26px 26px;
+  position:relative;
+  text-align:center;
+  border:1px solid var(--ligne);
+  box-shadow:0 24px 55px rgba(0,0,0,0.32);
+  animation:promoPopIn .28s ease;
+}
+@keyframes promoPopIn{
+  from{ opacity:0; transform:translateY(14px) scale(0.97); }
+  to{ opacity:1; transform:translateY(0) scale(1); }
+}
+.promo-modal__close{
+  position:absolute;
+  top:10px;
+  right:12px;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background:var(--creme-2);
+  border:1px solid var(--ligne);
+  font-size:1.25rem;
+  line-height:1;
+  color:var(--noir);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.promo-modal__close:hover{
+  background:var(--noir);
+  color:var(--creme);
+}
+.promo-modal__logo{
+  width:54px;
+  height:54px;
+  border-radius:50%;
+  object-fit:cover;
+  margin:0 auto 12px;
+  border:1px solid rgba(20,19,17,0.18);
+}
+.promo-modal__badge{
+  display:inline-block;
+  background:var(--carmin);
+  color:#fff;
+  font-size:0.68rem;
+  font-weight:700;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  padding:4px 11px;
+  border-radius:999px;
+  margin-bottom:10px;
+}
+.promo-modal h3{
+  font-size:1.55rem;
+  line-height:1.15;
+  margin-bottom:10px;
+}
+.promo-modal p{
+  font-size:0.88rem;
+  line-height:1.55;
+  color:var(--pierre);
+  margin-bottom:16px;
+}
+.promo-modal p strong{
+  color:var(--noir);
+}
+.promo-modal__pill{
+  background:var(--creme-2);
+  border:1px dashed rgba(20,19,17,0.3);
+  border-radius:var(--radius);
+  padding:10px 14px;
+  font-size:0.8rem;
+  font-weight:700;
+  color:var(--noir);
+  margin-bottom:18px;
+}
+.promo-modal__skip{
+  margin-top:11px;
+  background:none;
+  border:none;
+  font-size:0.76rem;
+  color:var(--pierre);
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.promo-modal__skip:hover{
+  color:var(--noir);
+}
+
 .wa-float{
   position:fixed;
   right:18px;
@@ -2003,6 +2110,47 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  /* ---- Pop-up offre livraison gratuite (5s ou scroll) ---- */
+  (function initPromoPopup(){
+    const overlay = document.getElementById("promoModalOverlay");
+    if(!overlay) return;
+    const STORAGE_KEY = "maisondz_promo_popup_seen";
+    try{
+      if(sessionStorage.getItem(STORAGE_KEY) === "1") return;
+    }catch(e){}
+
+    let shown = false;
+    function showPromoPopup(){
+      if(shown) return;
+      if(typeof cartTotal === "function" && cartTotal() >= FREE_SHIP_THRESHOLD) return;
+      shown = true;
+      overlay.classList.add("open");
+      try{ sessionStorage.setItem(STORAGE_KEY, "1"); }catch(e){}
+      window.removeEventListener("scroll", onScrollTrigger);
+    }
+    function closePromoPopup(){
+      overlay.classList.remove("open");
+    }
+    function onScrollTrigger(){
+      if((window.scrollY || document.documentElement.scrollTop) > 260){
+        showPromoPopup();
+      }
+    }
+
+    setTimeout(showPromoPopup, 5000);
+    window.addEventListener("scroll", onScrollTrigger, { passive: true });
+
+    document.getElementById("promoModalClose")?.addEventListener("click", closePromoPopup);
+    document.getElementById("promoModalSkip")?.addEventListener("click", closePromoPopup);
+    document.getElementById("promoModalCta")?.addEventListener("click", closePromoPopup);
+    overlay.addEventListener("click", (e) => {
+      if(e.target === overlay) closePromoPopup();
+    });
+    document.addEventListener("keydown", (e) => {
+      if(e.key === "Escape") closePromoPopup();
+    });
+  })();
+
   /* ---- Année footer ---- */
   document.querySelectorAll(".js-year").forEach(el => {
     el.textContent = new Date().getFullYear();
@@ -2090,6 +2238,18 @@ function renderProductGrid(containerId, productList){
     window.location.href = `mailto:maisondz.alger@gmail.com?subject=${encodeURIComponent("Message depuis le site")}&body=${encodeURIComponent(body)}`;
   });
 </script>
+<div class="promo-modal-overlay" id="promoModalOverlay" role="dialog" aria-modal="true" aria-labelledby="promoModalTitle">
+  <div class="promo-modal">
+    <button type="button" class="promo-modal__close" id="promoModalClose" aria-label="Fermer">×</button>
+    <img src="images/logo-maisondz.png" alt="Maison DZ" class="promo-modal__logo">
+    <span class="promo-modal__badge">Offre spéciale livraison</span>
+    <h3 id="promoModalTitle">Livraison offerte dès 6 800 DA</h3>
+    <p>Ne manque pas l’offre : combine <strong>1 Pull + 1 T-shirt</strong> (ou 2 articles) et profite automatiquement de la <strong>livraison offerte</strong> dans presque toutes les wilayas (jusqu’à 600 DA déduits).</p>
+    <div class="promo-modal__pill">🚚 Paiement à la livraison · Édition limitée</div>
+    <a href="catalogue.html" class="btn btn--carmin btn--block" id="promoModalCta">Profiter de l’offre</a>
+    <button type="button" class="promo-modal__skip" id="promoModalSkip">Continuer ma visite</button>
+  </div>
+</div>
 <a href="#" class="wa-float" id="waFloatBtn" aria-label="Une question sur WhatsApp ?" title="Discuter sur WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0a11.9 11.9 0 0 0-10.3 17.9L0 24l6.3-1.6A11.9 11.9 0 0 0 12 24a11.9 11.9 0 0 0 8.5-20.5ZM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6Zm5.4-7.3c-.3-.2-1.8-.9-2-.9-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4Z"/></svg>
 </a>
